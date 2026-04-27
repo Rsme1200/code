@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ba764dd07a4a7d44cfdcf0720e18d56b",
+    "content-hash": "82aa5b5b36fccf6ea7ad9dc58b9ffae7",
     "packages": [
         {
             "name": "2tvenom/cborencode",
@@ -1538,6 +1538,49 @@
                 }
             ],
             "time": "2023-09-29T14:03:20+00:00"
+        },
+        {
+            "name": "eticsoft/paythor-client",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "packages/eticsoft-paythor-client",
+                "reference": "55985b8d899a0f1b57022afd0f64d5e71ef311fd"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Eticsoft\\PaythorClient\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Mahmut GÜLERCE",
+                    "email": "mahmut@eticsoft.com"
+                },
+                {
+                    "name": "Fahrettin Rıza ERGIN",
+                    "email": "f.rizaergin@eticsoft.com"
+                },
+                {
+                    "name": "Doğukan KURT",
+                    "email": "dogukan.kurt@eticsoft.com"
+                },
+                {
+                    "name": "Ahmet Kaan OZGUR",
+                    "email": "ahmetkaan.ozgur@eticsoft.com"
+                },
+                {
+                    "name": "Eticsoft",
+                    "email": "info@eticsoft.com"
+                }
+            ],
+            "transport-options": {
+                "relative": true
+            }
         },
         {
             "name": "ezimuel/guzzlestreams",
@@ -29640,7 +29683,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": [],
+    "stability-flags": {
+        "eticsoft/paythor-client": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": [],

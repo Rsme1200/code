@@ -1,0 +1,3992 @@
+{
+	"info": {
+		"_postman_id": "38a78c04-41ec-4944-ad95-4c8544e29c3e",
+		"name": "Paythor v1",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "21218052",
+		"_collection_link": "https://restless-resonance-973509.postman.co/workspace/EticSoft~0fc11f97-bb00-4766-8580-398aa4e19d85/collection/12752119-38a78c04-41ec-4944-ad95-4c8544e29c3e?action=share&source=collection_link&creator=21218052"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Otp",
+					"item": [ 
+						{
+							"name": "Verify",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"target\": \"serenay@eticsoft.com\",\n    \"otp\": \"171567\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/otp/verify",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"otp",
+										"verify"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Resend",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"target\": \"fahrettinriza@hotmail.com\",\n    \"channel\": \"email\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/otp/resend",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"otp",
+										"resend"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "register (Sign up)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"user\": {\r\n        \"firstname\": \"GW\",\r\n        \"lastname\": \"tester\",\r\n        \"phone\": \"905073591548\",\r\n        \"email\": \"mahmut.gulerce@eticsoft.com\",\r\n        \"password\": \"12345678Aa.\"\r\n    },\r\n    \"merchant\": {\r\n        \"program_id\": 3,\r\n        \"name\": \"GW tester\",\r\n        \"company\": \"GW tester Anonim Şirketi\",\r\n        \"email\": \"mahmut@eticsoft.com\",\r\n        \"phone\": \"05073591543\",\r\n        \"web\": \"https://eticsoft.net.com/ps/8\",\r\n        \"country\":\"tr\",\r\n        \"lang\": \"en_US\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/auth/register/",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"auth",
+								"register",
+								""
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "400 fail - register (Sign up)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"user\": {\r\n        \"firstname\": \"Mahmut\",\r\n        \"lastname\": \"GÜLERCE\",\r\n        \"phone\": \"905073591593\",\r\n        \"email\": \"mahmut3@eticsoft.com\",\r\n        \"password\": \"12345678Aa.\"\r\n    },\r\n    \"merchant\": {\r\n        \"name\": \"Test Account A.Ş.\",\r\n        \"company\": \"Test Account Bilgi Teknolojileri Anonim Şirketi\",\r\n        \"email\": \"test-yeniben3@eticsoft.com\",\r\n        \"phone\": \"05073591543\",\r\n        \"web\": \"https://test-eticsoft3.com\",\r\n        \"country\":\"tr\",\r\n        \"lang\": \"en_US\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/auth/register/",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"auth",
+										"register",
+										""
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Date",
+									"value": "Mon, 06 Jan 2025 07:41:27 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "321"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Access-Control-Allow-Methods",
+									"value": "GET, POST, DELETE, OPTIONS"
+								},
+								{
+									"key": "Access-Control-Allow-Headers",
+									"value": "Content-Type, Authorization, Origin"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "EticSoft"
+								},
+								{
+									"key": "cf-cache-status",
+									"value": "DYNAMIC"
+								},
+								{
+									"key": "Report-To",
+									"value": "{\"endpoints\":[{\"url\":\"https:\\/\\/a.nel.cloudflare.com\\/report\\/v4?s=YSDvCc%2FjG7ajhHahofoE6HiB3%2Fl%2BkipWVAt3fHJQeUZjPZEgvQDc3iB4YFG6Vc1y7fdsigPH6EkvoEu1HlBYU%2FjnvXtOC%2FGfTUnBuJuQH7vrJ2AQjx4hv8Is81qyDfyTU8M%3D\"}],\"group\":\"cf-nel\",\"max_age\":604800}"
+								},
+								{
+									"key": "NEL",
+									"value": "{\"success_fraction\":0,\"report_to\":\"cf-nel\",\"max_age\":604800}"
+								},
+								{
+									"key": "Server",
+									"value": "cloudflare"
+								},
+								{
+									"key": "CF-RAY",
+									"value": "8fda10d288537210-IST"
+								},
+								{
+									"key": "alt-svc",
+									"value": "h3=\":443\"; ma=86400"
+								},
+								{
+									"key": "server-timing",
+									"value": "cfL4;desc=\"?proto=TCP&rtt=24791&min_rtt=20729&rtt_var=13867&sent=32&recv=31&lost=0&retrans=1&sent_bytes=4908&recv_bytes=1940&delivery_rate=188118&cwnd=254&unsent_bytes=0&cid=6ec479dee58bde0f&ts=25133&x=0\""
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"A problem was encountered while processing the request, you can reach from the \\\"messages\\\" area for detailed information.\",\n    \"details\": [\n        \"The user.email has already been taken.\",\n        \"The user.phone has already been taken.\",\n        \"The merchant.email has already been taken.\"\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Sign-in (Get Accesstoken)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Uuid",
+								"value": "{{uuid}}",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "etc-program-id",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "etc-app-id",
+								"value": "102",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"auth_query\": {\r\n        \"auth_method\": \"email_password_storeurl\",\r\n        \"email\": \"mahmut@eticsoft.com\",\r\n        \"password\": \"12345678Aa.\",\r\n        \"program_id\":1,\r\n        \"app_id\":102,\r\n        \"store_url\": \"\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/auth/signin",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"auth",
+								"signin"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "200 Ok - Sign-in (Get Accesstoken)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Uuid",
+										"value": "{{uuid}}",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"auth_query\": {\r\n        \"auth_method\": \"email_password\",\r\n        \"email\": \"mahmut@eticsoft.com\",\r\n        \"password\": \"12345678Aa.\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/auth/signin",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"auth",
+										"signin"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Date",
+									"value": "Sun, 05 Jan 2025 23:30:51 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Access-Control-Allow-Methods",
+									"value": "GET, POST, DELETE, OPTIONS"
+								},
+								{
+									"key": "Access-Control-Allow-Headers",
+									"value": "Content-Type, Authorization, Origin"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "EticSoft"
+								},
+								{
+									"key": "cf-cache-status",
+									"value": "DYNAMIC"
+								},
+								{
+									"key": "Report-To",
+									"value": "{\"endpoints\":[{\"url\":\"https:\\/\\/a.nel.cloudflare.com\\/report\\/v4?s=q3MzjE9DE5CA%2FVEFCt3zCz9yeFpCQOECyxmeJzkQhUXbi%2BB254xGXY6GM9V2WI6j9Kcf10ji9NEyFDfj9zamvrCVZNIGVIEaeyAgJJeGLd6sDNFMSxFw1DhAeYf2NuXcWkU%3D\"}],\"group\":\"cf-nel\",\"max_age\":604800}"
+								},
+								{
+									"key": "NEL",
+									"value": "{\"success_fraction\":0,\"report_to\":\"cf-nel\",\"max_age\":604800}"
+								},
+								{
+									"key": "Server",
+									"value": "cloudflare"
+								},
+								{
+									"key": "CF-RAY",
+									"value": "8fd7422c6c41d61a-IST"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "alt-svc",
+									"value": "h3=\":443\"; ma=86400"
+								},
+								{
+									"key": "server-timing",
+									"value": "cfL4;desc=\"?proto=TCP&rtt=18249&min_rtt=18057&rtt_var=5440&sent=4&recv=6&lost=0&retrans=0&sent_bytes=2807&recv_bytes=761&delivery_rate=149478&cwnd=251&unsent_bytes=0&cid=e06c8d64a863dee2&ts=556&x=0\""
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"schema\": \"token_info\",\n    \"message\": \"Token created successfully.\",\n    \"token_info\": {\n        \"token_string\": \"token_WC9TUU1MN2M4Qm1OcjgvVGdrSXJqdkhOMXRtbTBxSTkrNTVUcy9YU2M0Wm5SQU92TFB6aG1ka09vQlppZXd4V1VpRC9JaXhEWGFPYktNK2E4TUZVMnc9PQ\",\n        \"token_type\": \"time_limited\",\n        \"expire_date\": \"2025-01-07 23:30:51\",\n        \"validation_status\": \"email\",\n        \"firstname\": \"Mahmut\",\n        \"lastname\": \"GÜLERCE\",\n        \"email\": \"mahmut@eticsoft.com\",\n        \"id_user\": \"user_dEIyb0lWcFhzbldzVVcza1RBd3NTUT09\",\n        \"user_level\": \"admin\",\n        \"last_login\": null,\n        \"merchantname\": \"Test Account A.Ş.\",\n        \"app\": 100\n    }\n}"
+						},
+						{
+							"name": "403 Forbidden - Sign-in (Get Accesstoken)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Uuid",
+										"value": "{{uuid}}",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"auth_query\": {\r\n        \"auth_method\": \"email_password\",\r\n        \"email\": \"mahmut@eticsoft.com\",\r\n        \"password\": \"12345678Aa1.\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/auth/signin",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"auth",
+										"signin"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Date",
+									"value": "Mon, 06 Jan 2025 07:45:57 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Access-Control-Allow-Methods",
+									"value": "GET, POST, DELETE, OPTIONS"
+								},
+								{
+									"key": "Access-Control-Allow-Headers",
+									"value": "Content-Type, Authorization, Origin"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "EticSoft"
+								},
+								{
+									"key": "cf-cache-status",
+									"value": "DYNAMIC"
+								},
+								{
+									"key": "Report-To",
+									"value": "{\"endpoints\":[{\"url\":\"https:\\/\\/a.nel.cloudflare.com\\/report\\/v4?s=%2FpeuajbEXxMC6axzOzfcVNBwjZ9%2BxEJxT%2FhYo6dDeECwV3PJTvatn%2F2zEmywryfZ8%2FcAT2keNCIpqy4ljPD0fk6XOHFXIDKpz4Yw9PUJ1ISzX5oRBUChSEGHERjA3EAEzAA%3D\"}],\"group\":\"cf-nel\",\"max_age\":604800}"
+								},
+								{
+									"key": "NEL",
+									"value": "{\"success_fraction\":0,\"report_to\":\"cf-nel\",\"max_age\":604800}"
+								},
+								{
+									"key": "Server",
+									"value": "cloudflare"
+								},
+								{
+									"key": "CF-RAY",
+									"value": "8fda17690a7ae33d-IST"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "alt-svc",
+									"value": "h3=\":443\"; ma=86400"
+								},
+								{
+									"key": "server-timing",
+									"value": "cfL4;desc=\"?proto=TCP&rtt=21406&min_rtt=21275&rtt_var=6221&sent=5&recv=6&lost=0&retrans=0&sent_bytes=2807&recv_bytes=762&delivery_rate=189513&cwnd=252&unsent_bytes=0&cid=25aae2ed96424d1b&ts=508&x=0\""
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"error\": \"If an error was encountered, check the \\\"messages\\\" field.\",\n    \"details\": [\n        \"No matching user was found with the information you provided, please check your information.\"\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "check",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Forgot-password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"forgotpassword\": {\n        \"email\": \"\",\n        \"phone\": \"\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/auth/forgot-password",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"auth",
+								"forgot-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reset-password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"resetpassword\": {\n        \"email\": \"fahrettinriza@hotmail.com\",\n        \"phone\": \"05511217123\",\n        \"otp_code\": \"123456\",\n        \"new_password\": \"123456789\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/auth/reset-password",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"auth",
+								"reset-password"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "list",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"pagination\": {\r\n        \"page\": 1,\r\n        \"items_per_page\": 20,\r\n        \"order_by\": \"id\",\r\n        \"order_way\": \"ASC\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/user/list",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"user",
+								"list"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "list by searching",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "ETC-PROGRAM-ID",
+										"value": "{{ETC-PROGRAM-ID}}",
+										"type": "text"
+									},
+									{
+										"key": "ETC-APP-ID",
+										"value": "{{ETC-APP-ID}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"pagination\": {\r\n        \"page\": 1,\r\n        \"items_per_page\": 20,\r\n        \"order_by\": \"id\",\r\n        \"order_way\": \"ASC\"\r\n    },\r\n    \"search\": [\r\n        {\r\n            \"where\": \"firstname\",\r\n            \"operator\": \"contains\",\r\n            \"what\": \"m\"\r\n        },\r\n        {\r\n            \"where\": \"lastname\",\r\n            \"operator\": \"contains\",\r\n            \"what\": \"g\"\r\n        }\r\n    ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/user/list",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"user",
+										"list"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Date",
+									"value": "Mon, 24 Jun 2024 13:21:52 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "CF-Cache-Status",
+									"value": "DYNAMIC"
+								},
+								{
+									"key": "Report-To",
+									"value": "{\"endpoints\":[{\"url\":\"https:\\/\\/a.nel.cloudflare.com\\/report\\/v4?s=0dSiFrdKofgHgv%2FmxTwMHJRrHoDz%2FM5Y6BdWTsCcQLrWDDU16ckXFdA8BgTOKT61%2Bd%2FTClx8g2vwoQN36k0pYrY0TsUTZUPOi1sQQEBa51SPFofSBMjUvBOCeVLqlgU7ULY%3D\"}],\"group\":\"cf-nel\",\"max_age\":604800}"
+								},
+								{
+									"key": "NEL",
+									"value": "{\"success_fraction\":0,\"report_to\":\"cf-nel\",\"max_age\":604800}"
+								},
+								{
+									"key": "Server",
+									"value": "cloudflare"
+								},
+								{
+									"key": "CF-RAY",
+									"value": "898d05fdffb09107-FRA"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "alt-svc",
+									"value": "h3=\":443\"; ma=86400"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"schema\": \"user_list\",\n    \"message\": \"User list\",\n    \"user_list\": {\n        \"pagination\": {\n            \"current_page\": 1,\n            \"from\": null,\n            \"last_page\": 1,\n            \"per_page\": 20,\n            \"total\": 0\n        },\n        \"data\": {}\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "retrieve",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Removed redundant tests",
+									"pm.test(\"Response status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has the required fields - schema, title, user_info\", function () {",
+									"    const responseData = pm.response.json();",
+									"    ",
+									"    pm.expect(responseData).to.be.an('object').and.to.include.all.keys('schema', 'title', 'user_info');",
+									"});",
+									"",
+									"pm.test(\"Firstname and lastname are non-empty strings\", function () {",
+									"    const responseData = pm.response.json();",
+									"    ",
+									"    pm.expect(responseData.user_info.firstname).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Firstname should not be empty\");",
+									"    pm.expect(responseData.user_info.lastname).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Lastname should not be empty\");",
+									"});",
+									"",
+									"pm.test(\"Phone is in a valid format\", function () {",
+									"    const responseData = pm.response.json();",
+									"    pm.expect(responseData.user_info.phone).to.be.a('string').and.to.match(/^\\d{3}-\\d{3}-\\d{4}$/);",
+									"});",
+									"",
+									"pm.test(\"Messages array is present and contains no elements\", function () {",
+									"    const responseData = pm.response.json();",
+									"    pm.expect(responseData.messages).to.be.an('array').and.to.be.empty;",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{api_base_url}}/user/25836",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"user",
+								"25836"
+							]
+						},
+						"description": "This endpoint makes an HTTP GET request to retrieve user information. The response will be in JSON format and will include the user's first name, last name, user level, status, phone number, email, platform ID, creation date, and last update date."
+					},
+					"response": []
+				},
+				{
+					"name": "add",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"user\": {\r\n        \"firstname\": \"ece alt\",\r\n        \"lastname\": \"alt\",\r\n        \"email\": \"ece-test1@eticsoft.com\",\r\n        \"phone\": \"905070000001\",\r\n        \"password\": \"80980980\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/user/add/",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"user",
+								"add",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"user\": {\r\n        \"firstname\": \"İsim\",\r\n        \"lastname\": \"GÜLERCE\",\r\n        \"email\": \"ece-test2@eticsoft.com\",\r\n        \"phone\": \"05070000001\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/user/update/25710",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"user",
+								"update",
+								"25710"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "suspend",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}/user/suspend/25710",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"user",
+								"suspend",
+								"25710"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "activate",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}/user/activate/25710",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"user",
+								"activate",
+								"25710"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}/user/delete/aUhtU2E1UlNGNGZPTXprZ0UyczFpdz",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"user",
+								"delete",
+								"aUhtU2E1UlNGNGZPTXprZ0UyczFpdz"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Config",
+			"item": [
+				{
+					"name": "payment/options",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"disableUrlEncoding": false
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/config/payment/options",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"config",
+								"payment",
+								"options"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "payment/options/update",
+					"protocolProfileBehavior": {
+						"disableUrlEncoding": false
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n   \"payment_options\": {\r\n        \"installments\": {\r\n            \"default\": [\r\n                {\r\n                    \"months\": 1,\r\n                    \"gateway_fee_percent\": 4.3545,\r\n                    \"buyer_fee_percent\": 6,\r\n                    \"gateway\": \"Paycell\"\r\n                },\r\n                {\r\n                    \"months\": 2,\r\n                    \"gateway_fee_percent\": 4.3545,\r\n                    \"buyer_fee_percent\": 6,\r\n                    \"gateway\": \"Paycell\"\r\n                },\r\n                {\r\n                    \"months\": 3,\r\n                    \"gateway_fee_percent\": 4.3545,\r\n                    \"buyer_fee_percent\": 6,\r\n                    \"gateway\": \"Paycell\"\r\n                },\r\n                {\r\n                    \"months\": 4,\r\n                    \"gateway_fee_percent\": 4.3545,\r\n                    \"buyer_fee_percent\": 6,\r\n                    \"gateway\": \"Paycell\"\r\n                },\r\n                {\r\n                    \"months\": 5,\r\n                    \"gateway_fee_percent\": 4.3545,\r\n                    \"buyer_fee_percent\": 6,\r\n                    \"gateway\": \"Paycell\"\r\n                },\r\n                {\r\n                    \"months\": 6,\r\n                    \"gateway_fee_percent\": 4.3545,\r\n                    \"buyer_fee_percent\": 6,\r\n                    \"gateway\": \"Paycell\"\r\n                },\r\n                {\r\n                    \"months\": 7,\r\n                    \"gateway_fee_percent\": 4.3545,\r\n                    \"buyer_fee_percent\": 6,\r\n                    \"gateway\": \"Paycell\"\r\n                },\r\n                {\r\n                    \"months\": 8,\r\n                    \"gateway_fee_percent\": 4.3545,\r\n                    \"buyer_fee_percent\": 6,\r\n                    \"gateway\": \"Paycell\"\r\n                },\r\n                {\r\n                    \"months\": 9,\r\n                    \"gateway_fee_percent\": 4.3545,\r\n                    \"buyer_fee_percent\": 6,\r\n                    \"gateway\": \"Paycell\"\r\n                },\r\n                {\r\n                    \"months\": 10,\r\n                    \"gateway_fee_percent\": 4.3545,\r\n                    \"buyer_fee_percent\": 6,\r\n                    \"gateway\": \"Paycell\"\r\n                },\r\n                {\r\n                    \"months\": 11,\r\n                    \"gateway_fee_percent\": 4.3545,\r\n                    \"buyer_fee_percent\": 6,\r\n                    \"gateway\": \"Paycell\"\r\n                },\r\n                {\r\n                    \"months\": 12,\r\n                    \"gateway_fee_percent\": 4.3545,\r\n                    \"buyer_fee_percent\": 6,\r\n                    \"gateway\": \"Paycell\"\r\n                }\r\n            ],\r\n            \"axess\": [\r\n                {\r\n                    \"months\": 2,\r\n                    \"gateway_fee_percent\": 3.20,\r\n                    \"buyer_fee_percent\": 2,\r\n                    \"gateway\": \"Paycell\"\r\n                },\r\n                {\r\n                    \"months\": 3,\r\n                    \"gateway_fee_percent\": 4.3545,\r\n                    \"buyer_fee_percent\": 6,\r\n                    \"gateway\": \"Paycell\"\r\n                }\r\n            ],\r\n            \"bonus\": [\r\n                {\r\n                    \"months\": 2,\r\n                    \"gateway_fee_percent\": 3.25,\r\n                    \"buyer_fee_percent\": 5,\r\n                    \"gateway\": \"Paycell\"\r\n                },\r\n                {\r\n                    \"months\": 3,\r\n                    \"gateway_fee_percent\": 4.3545,\r\n                    \"buyer_fee_percent\": 6,\r\n                    \"gateway\": \"Paycell\"\r\n                }\r\n            ]\r\n        }\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/config/payment/options/update",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"config",
+								"payment",
+								"options",
+								"update"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Gateway",
+			"item": [
+				{
+					"name": "list/my",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/gateway/list/my",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"gateway",
+								"list",
+								"my"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "list/all",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"tlsPreferServerCiphers": false
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/gateway/list/all",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"gateway",
+								"list",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "schema",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/gateway/schema/<Gateway>",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"gateway",
+								"schema",
+								"<Gateway>"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Stripe",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/schema/Stripe",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"schema",
+										"Stripe"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						}
+					]
+				},
+				{
+					"name": "retrieve",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/gateway/retrieve/<Gateway>",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"gateway",
+								"retrieve",
+								"<Gateway>"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Stripe",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/retrieve/Stripe",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"retrieve",
+										"Stripe"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						}
+					]
+				},
+				{
+					"name": "update",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"params\": {\r\n        \"applicationName\": \"ETICSOFT\",\r\n        \"applicationPwd\": \"O12I695NVT4U7KL4\",\r\n        \"secureCode\": \"O12I695NVT4U7KL4\",\r\n        \"merchantCode\": \"206449\",\r\n        \"test_mode\": \"on\",\r\n        \"tdmode\": \"on\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/gateway/update/Paycell",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"gateway",
+								"update",
+								"Paycell"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Stripe",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"tdmode\": \"off\",\r\n        \"usr\": \"usr1\",\r\n        \"pas\": \"pass1\",\r\n        \"test_mode\": \"on\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Stripe",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Stripe"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Ipara",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"test_mode\": \"on\",\r\n        \"tdmode\": \"off\",\r\n        \"public\": \"N5SA3D07NYSJEK6\",\r\n        \"private\": \"N5SA3D07NYSJEK6JKRJ8EYVOD\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Ipara",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Ipara"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Posfix",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"test_mode\": \"on\",\r\n        \"tdmode\": \"off\",\r\n        \"public\": \"3NIY2ZRKSQRS9GW\",\r\n        \"private\": \"3A0VZ4XWT29S5BTTOA0PM7V5I\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Posfix",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Posfix"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Akbank",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"usr\":\"aaaa\",\r\n        \"pas\":\"ppppp\",\r\n        \"tdmode\": \"3D\",\r\n        \"test_mode\": \"off\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Ipara",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Ipara"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Sipay",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"tdmode\":\"on\",\r\n        \"test_mode\":\"on\",\r\n        \"merchant_id\": \"18309\",\r\n        \"merchant_key\": \"$2y$10$HmRgYosneqcwHj.UH7upGuyCZqpQ1ITgSMj9Vvxn.t6f.Vdf2SQFO\",\r\n        \"app_id\": \"6d4a7e9374a76c15260fcc75e315b0b9\",\r\n        \"app_secret\": \"b46a67571aa1e7ef5641dc3fa6f1712a\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Sipay",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Sipay"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Kuveytturk",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"client_code\": \"\",\r\n        \"client_username\": \"\",\r\n        \"client_password\": \"\",\r\n        \"guid\": \"\",\r\n        \"test_mode\": \"\",\r\n        \"tdmode\": \"\",\r\n        \"company_card_number\": \"\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Kuveytturk",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Kuveytturk"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Moka",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"test_mode\": \"on\",\r\n        \"tdmode\": \"off\",\r\n        \"username\": \"MahmutGulerce\",\r\n        \"password\": \"HS7SG1KAO9L26SL06G\",\r\n        \"dealer_code\": \"488\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Moka",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Moka"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Mypayz",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"ApiKey\": \"390b7ab6-766a-46e0-8198-2ccd1b5673aa\",\r\n        \"secretKey\": \"feb41610-e833-4458-8fea-416f35dbd37c\",\r\n        \"test_mode\": \"off\",\r\n        \"tdmode\": \"off\" \r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Mypayz",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Mypayz"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Unitedpayment",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"email\": \"mucahid.kincir@eticsoft.com\",\r\n        \"password\": \"wV4(kH2!\",\r\n        \"apiKey\": \"H6IGRLPXGTYXYQ3Y7RHFTA4EEGFXR5XS\",\r\n        \"merchantId\": \"226\",\r\n        \"memberId\": \"1\",\r\n        \"test_mode\": \"on\",\r\n        \"tdmode\":\"off\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Unitedpayment",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Unitedpayment"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Iyzico",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"test_mode\": \"on\",\r\n        \"tdmode\": \"off\",\r\n        \"apikey\": \"sandbox-x7JVqVrCiDrhC9O15DoN8VkOvV2pF3e0\",\r\n        \"secretkey\": \"L0ihTcybruUWFXMoNxurfiPjgaUoICbF\" \r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Iyzico",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Iyzico"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Paybyme",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"username\": \"\",\r\n        \"token\": \"\",\r\n        \"keywordID\": \"\",\r\n        \"test_mode\": \"on\" \r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Paybyme",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Paybyme"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Garanti",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"tid\": \"30691297\",\r\n        \"mid\": \"7000679\",\r\n        \"usr\": \"PROVAUT\",\r\n        \"pas\": \"123qweASD/\",\r\n        \"sec\": \"12345678\",\r\n        \"test_mode\": \"on\",\r\n        \"tdmode\": \"on\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Garanti",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Garanti"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Yapı Kredi",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"mid\": \"55555\",\r\n        \"tid\": \"55555\",\r\n        \"usr\": \"asdasdmksdfvnkjlgfaskmi\",\r\n        \"pas\": \"asdasdmksdfvnkjlgfaskmi\",\r\n        \"enckey\": \"asdasdmksdfvnkjlgfaskmi\",\r\n        \"posnetid\": \"55555\",\r\n        \"test_mode\": \"on\",\r\n        \"tdmode\": \"on\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Posnet",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Posnet"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Vakifbank",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"MerchantId\": \"55555\",\r\n        \"Password\": \"55555\",\r\n        \"TerminalNo\": \"55555\",   \r\n        \"tdmode\": \"off\",\r\n        \"test_mode\": \"off\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Vakifbank",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Vakifbank"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Paratika",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"merchantid\": \"10000000\",\r\n        \"merchantuser\": \"apiuser@testmerchant.com\",\r\n        \"merchantpassword\": \"Pluto321`\",   \r\n        \"test_mode\": \"on\",   \r\n        \"tdmode\": \"on\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Paratika",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Paratika"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Ziraatpay",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"merchantid\": \"10007082\",\r\n        \"merchantuser\": \"info@eticsoft.com\",\r\n        \"merchantpassword\": \"Ew3c*TRzPba9usU*\",   \r\n        \"test_mode\": \"on\",   \r\n        \"tdmode\": \"off\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Ziraatpay",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Ziraatpay"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Paycel",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"applicationName\": \"ETICSOFT\",\r\n        \"applicationPwd\": \"O12I695NVT4U7KL4\",\r\n        \"secureCode\": \"O12I695NVT4U7KL4\",   \r\n        \"merchantCode\": \"206433\",\r\n        \"tdmode\": \"on\",   \r\n        \"test_mode\": \"on\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Paycell",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Paycell"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Ozanpay",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"tdmode\": \"on\",   \r\n        \"test_mode\": \"on\",\r\n        \"apiKey\": \"PAYCELL12345\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/update/Ozanpay",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"update",
+										"Ozanpay"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						}
+					]
+				},
+				{
+					"name": "install",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"params\": {\r\n        \"client_code\": \"\",\r\n        \"client_username\": \"\",\r\n        \"client_password\": \"\",\r\n        \"guid\": \"\",\r\n        \"test_mode\": \"\",\r\n        \"tdmode\": \"\",\r\n        \"company_card_number\": \"\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/gateway/install/Turkpos",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"gateway",
+								"install",
+								"Turkpos"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Stripe",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"public\": \"pk_test_51GrtXFHKmwofugPMWgH3YmpEibRGFSUK5q8UqZLEAo9nCDmuHaVRSzqRU86uxV1PeZbEu3J1kWO7AJPdMs0xFJpI00NwbvQ6IY\",\r\n        \"secret\": \"sk_test_51GrtXFHKmwofugPMNLj9u6AvTf7O1n325RIafxAf6ze7stsMkNKdCkYT8jszN96A7fpKO7sa7OqAfsX87z0Vf8DF00DHA0OtFv\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Stripe",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Stripe"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Ipara",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"test_mode\": \"on\",\r\n        \"tdmode\": \"off\",\r\n        \"public\": \"N5SA3D07NYSJEK6\",\r\n        \"private\": \"N5SA3D07NYSJEK6JKRJ8EYVOD\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Ipara",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Ipara"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Posfix",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"test_mode\": \"on\",\r\n        \"tdmode\": \"off\",\r\n        \"public\": \"HTAS9PCPQZ1UQRF\",\r\n        \"private\": \"2DDQIQYYMMFFQ9S7H048HCO0Y\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Posfix",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Posfix"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Akbank",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"usr\":\"aaaa\",\r\n        \"pas\":\"ppppp\",\r\n        \"tdmode\": \"3D\",\r\n        \"test_mode\": \"off\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Akbank",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Akbank"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Sipay",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"tdmode\":\"on\",\r\n        \"test_mode\":\"on\",\r\n        \"merchant_id\": \"18309\",\r\n        \"merchant_key\": \"$2y$10$HmRgYosneqcwHj.UH7upGuyCZqpQ1ITgSMj9Vvxn.t6f.Vdf2SQFO\",\r\n        \"app_id\": \"6d4a7e9374a76c15260fcc75e315b0b9\",\r\n        \"app_secret\": \"b46a67571aa1e7ef5641dc3fa6f1712a\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Sipay",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Sipay"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Kuveytturk",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"client_code\": \"\",\r\n        \"client_username\": \"\",\r\n        \"client_password\": \"\",\r\n        \"guid\": \"\",\r\n        \"test_mode\": \"\",\r\n        \"tdmode\": \"\",\r\n        \"company_card_number\": \"\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Turkpos",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Turkpos"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Moka",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"test_mode\": \"on\",\r\n        \"tdmode\": \"off\",\r\n        \"username\": \"MahmutGulerce\",\r\n        \"password\": \"HS7SG1KAO9L26SL06G\",\r\n        \"dealer_code\": \"488\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Moka",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Moka"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Mypayz",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"ApiKey\": \"390b7ab6-766a-46e0-8198-2ccd1b5673aa\",\r\n        \"secretKey\": \"feb41610-e833-4458-8fea-416f35dbd37c\",\r\n        \"test_mode\": \"off\",\r\n        \"tdmode\": \"off\" \r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Mypayz",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Mypayz"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Unitedpayment",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"test_mode\": \"on\",\r\n        \"tdmode\": \"off\",\r\n        \"username\": \"MahmutGulerce\",\r\n        \"password\": \"HS7SG1KAO9L26SL06G\",\r\n        \"dealer_code\": \"488\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Moka",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Moka"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Iyzico",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"test_mode\": \"on\",\r\n        \"tdmode\": \"off\",\r\n        \"apikey\": \"sandbox-x7JVqVrCiDrhC9O15DoN8VkOvV2pF3e0\",\r\n        \"secretkey\": \"L0ihTcybruUWFXMoNxurfiPjgaUoICbF\" \r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Iyzico",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Iyzico"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Paybyme",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"username\": \"\",\r\n        \"token\": \"\",\r\n        \"keywordID\": \"\",\r\n        \"test_mode\": \"on\" \r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Paybyme",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Paybyme"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Garanti",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"tid\": \"55555\",\r\n        \"mid\": \"55555\",\r\n        \"usr\": \"asdasdmksdfvnkjlgfaskmi\",\r\n        \"pas\": \"asdasdmksdfvnkjlgfaskmi\",\r\n        \"sec\": \"asdasdmksdfvnkjlgfaskmi\",\r\n        \"test_mode\": \"on\",\r\n        \"tdmode\": \"on\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Garanti",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Garanti"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Yapı Kredi",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"mid\": \"55555\",\r\n        \"tid\": \"55555\",\r\n        \"usr\": \"asdasdmksdfvnkjlgfaskmi\",\r\n        \"pas\": \"asdasdmksdfvnkjlgfaskmi\",\r\n        \"enckey\": \"asdasdmksdfvnkjlgfaskmi\",\r\n        \"posnetid\": \"55555\",\r\n        \"test_mode\": \"on\",\r\n        \"tdmode\": \"on\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Posnet",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Posnet"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Vakifbank",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"MerchantId\": \"55555\",\r\n        \"Password\": \"55555\",\r\n        \"TerminalNo\": \"55555\",   \r\n        \"tdmode\": \"on\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Vakifbank",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Vakifbank"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Paratika",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"merchantid\": \"10000000\",\r\n        \"merchantuser\": \"apiuser@testmerchant.com\",\r\n        \"merchantpassword\": \"Pluto321`\",   \r\n        \"test_mode\": \"on\",   \r\n        \"tdmode\": \"on\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Paratika",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Paratika"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Ziraatpay",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"merchantid\": \"10000000\",\r\n        \"merchantuser\": \"apiuser@testmerchant.com\",\r\n        \"merchantpassword\": \"Pluto321`\",   \r\n        \"test_mode\": \"on\",   \r\n        \"tdmode\": \"on\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Ziraatpay",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Ziraatpay"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Paycell",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"applicationName\": \"PAYCELLTEST\",\r\n        \"applicationPwd\": \"PaycellTestPassword\",\r\n        \"secureCode\": \"PAYCELL12345\",   \r\n        \"merchantCode\": \"9998\",\r\n        \"tdmode\": \"on\",   \r\n        \"test_mode\": \"on\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Paycell",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Paycell"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Ozanpay",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {\r\n        \"tdmode\": \"on\",   \r\n        \"test_mode\": \"on\",\r\n        \"apiKey\": \"PAYCELL12345\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Ozanpay",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Ozanpay"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Esnekpos",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"params\": {   \r\n        \"test_mode\": \"on\",\r\n        \"merchant\": \"TEST1234\",\r\n        \"merchant_key\": \"4oK26hK8MOXrIV1bzTRVPA==\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/gateway/install/Esnekpos",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"install",
+										"Esnekpos"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						}
+					]
+				},
+				{
+					"name": "uninstall",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "etc-program-id",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "etc-app-id",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}/gateway/uninstall/<Gateway name>",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"gateway",
+								"uninstall",
+								"<Gateway name>"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "uninstall Stripe",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{api_base_url}}/gateway/uninstall/Stripe",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"uninstall",
+										"Stripe"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "uninstall Akbank",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{api_base_url}}/gateway/uninstall/Akbank",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"gateway",
+										"uninstall",
+										"Akbank"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						}
+					]
+				},
+				{
+					"name": "callback",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"merchant_oid\":\"2455731-17270810342885\",\n    \"status\": \"success\",\n    \"total_amount\": 0,\n    \"hash\": \"adasdasdasoudhlaskmdşoalsdçasd\",\n    \"failed_reason_code\": \"ERR\",\n    \"failed_reason_msg\": \"asdadsasdadsasd\",\n    \"test_mode\": \"1\",\n    \"payment_type\": \"card\",\n    \"currency\": \"TL\",\n    \"payment_amount\": 10\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/gateway/callback/Paytr",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"gateway",
+								"callback",
+								"Paytr"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "App",
+			"item": [
+				{
+					"name": "list/my",
+					"protocolProfileBehavior": {
+						"disableUrlEncoding": false
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}/app/list/my",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"app",
+								"list",
+								"my"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "list/all",
+					"protocolProfileBehavior": {
+						"disableUrlEncoding": false
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}/app/list/all",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"app",
+								"list",
+								"all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "retrieve",
+					"protocolProfileBehavior": {
+						"disableUrlEncoding": false
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}/app/retrieve/204",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"app",
+								"retrieve",
+								"204"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "install",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "etc-program-id",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "etc-app-id",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"install\": {\r\n        \"store_url\": \"https://shop.eticsoft.com/2ds22wsss23\",\r\n        \"app_stage\": \"development\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/app/install/102",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"app",
+								"install",
+								"102"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Api Keys",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}/app/getapikeys/204",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"app",
+								"getapikeys",
+								"204"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "uninstall",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{api_base_url}}/app/uninstall/339",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"app",
+								"uninstall",
+								"339"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Cards",
+			"item": [
+				{
+					"name": "binQuery",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{api_base_url}}/bin/54004500",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"bin",
+								"54004500"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Payment",
+			"item": [
+				{
+					"name": "create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "token_b3FaZll1R2JvblJESW0wUXdkTUppQUk0NjlHZzVVK0ZLbnVRQi9QRFB4MGgyTjNsUEE2SDVXTk9hMmQ0eEx0cWNhN2VFY3p4cnNWTlBQTWc3b09xTFE9PQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"payment\": {\r\n    \"amount\": \"100.00\",\r\n    \"currency\": \"TRY\",\r\n    \"buyerFee\": \"0\",\r\n    \"method\": \"creditcard\",\r\n    \"merchantReference\": \"ORDER-123\"\r\n  },\r\n  \"payer\": {\r\n    \"firstName\": \"John\",\r\n    \"lastName\": \"Doe\",\r\n    \"email\": \"john.doe@example.com\",\r\n    \"phone\": \"5000000000\",\r\n    \"address\": {\r\n      \"line1\": \"123 Main St\",\r\n      \"city\": \"Istanbul\",\r\n      \"state\": \"Istanbul\",\r\n      \"postalCode\": \"07050\",\r\n      \"country\": \"TR\"\r\n    },\r\n    \"ip\": \"127.0.0.1\"\r\n  },\r\n  \"order\": {\r\n    \"cart\": [\r\n      {\r\n        \"id\": \"PRD-123\",\r\n        \"name\": \"Product Name\",\r\n        \"type\": \"product\",\r\n        \"price\": \"50.00\",\r\n        \"quantity\": 2\r\n      },\r\n      {\r\n        \"id\": \"DSC-SUMMER2024\",\r\n        \"name\": \"SUMMER2024 (10%)\",\r\n        \"type\": \"discount\",\r\n        \"price\": \"5.00\",\r\n        \"quantity\": 1\r\n      },\r\n      {\r\n        \"id\": \"SHIP-1234\",\r\n        \"name\": \"Shipping\",\r\n        \"type\": \"shipping\",\r\n        \"price\": \"10.00\",\r\n        \"quantity\": 1\r\n      },\r\n      {\r\n        \"id\": \"TAX-TOTAL-5678\",\r\n        \"name\": \"Tax\",\r\n        \"type\": \"tax\",\r\n        \"price\": \"9.00\",\r\n        \"quantity\": 1\r\n      }\r\n    ],\r\n    \"shipping\": {\r\n      \"firstName\": \"John\",\r\n      \"lastName\": \"Doe\",\r\n      \"phone\": \"5000000000\",\r\n      \"email\": \"john.doe@example.com\",\r\n      \"address\": {\r\n        \"line1\": \"123 Main St\",\r\n        \"city\": \"Istanbul\",\r\n        \"state\": \"Istanbul\",\r\n        \"postalCode\": \"07050\",\r\n        \"country\": \"TR\"\r\n      }\r\n    },\r\n    \"invoice\": {\r\n      \"id\": \"cart_hash_123\",\r\n      \"firstName\": \"John\",\r\n      \"lastName\": \"Doe\",\r\n      \"price\": \"100.00\",\r\n      \"quantity\": 1\r\n    }\r\n  }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/payment/create",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"payment",
+								"create"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Order schema",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"payment\": {\r\n        \"amount\":32.85,\r\n        \"currency\":\"GBP\",\r\n        \"buyer_fee\":0,\r\n        \"method\":\"creditcard\"\r\n    },\r\n    \"payer\": {\r\n        \"firstname\": \"Fahrettin\",\r\n        \"lastname\": \"Ergin\",\r\n        \"email\": \"f.rizaergin@eticsoft.com\",\r\n        \"phone\": \"05555555555\",\r\n        \"address\": {\r\n            \"line_1\": \"asdasdasdasdasd\",\r\n            \"city\": \"Antalya\",\r\n            \"state\": \"Konyaltı\",\r\n            \"postal_code\": \"07070\",\r\n            \"country\": \"Turkey\"\r\n        },\r\n        \"ip\": \"127.0.0.1\"\r\n    },\r\n    \"order\": {\r\n        \"cart\": [\r\n            {\r\n                \"id\": \"1\",\r\n                \"name\": \"orelet\",\r\n                \"price\": 12.85,\r\n                \"quantity\": 1\r\n            },\r\n            {\r\n                \"id\": \"1\",\r\n                \"name\": \"orelet\",\r\n                \"price\": 10,\r\n                \"quantity\": 2\r\n            }\r\n        ]\r\n    }\r\n} ",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/payment/create",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"payment",
+										"create"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Full schema",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"payment\": {\r\n        \"merchant_reference\": \"saa1211ssa\",\r\n        \"amount\":32.85,\r\n        \"currency\":\"TRY\",\r\n        \"buyer_fee\":0,\r\n        \"method\":\"creditcard\"\r\n    },\r\n    \"payer\": {\r\n        \"first_name\": \"Fahrettin\",\r\n        \"last_name\": \"Ergin\",\r\n        \"email\": \"f.rizaergin@eticsoft.com\",\r\n        \"phone\": \"05555555555\",\r\n        \"address\": {\r\n            \"line_1\": \"asdasdasdasdasd\",\r\n            \"city\": \"Antalya\",\r\n            \"state\": \"Konyaltı\",\r\n            \"postal_code\": \"07070\",\r\n            \"country\": \"Turkey\"\r\n        },\r\n        \"ip\": \"127.0.0.1\"\r\n    },\r\n    \"order\": {\r\n        \"cart\": [\r\n            {\r\n                \"id\": \"1\",\r\n                \"name\": \"orelet\",\r\n                \"type\":\"product\",\r\n                \"price\": 12.85,\r\n                \"quantity\": 1\r\n            },\r\n            {\r\n                \"id\": \"1\",\r\n                \"name\": \"orelet\",\r\n                \"type\":\"product\",\r\n                \"price\": 10,\r\n                \"quantity\": 2\r\n            }\r\n        ],\r\n        \"shipping\": {\r\n            \"first_name\": \"abucehil\",\r\n            \"last_name\": \"sıddık\",\r\n            \"phone\": \"05555112147\",\r\n            \"email\": \"test@test.com\",\r\n            \"address\": {\r\n                \"line_1\": \"asdasdasdasdasd\",\r\n                \"city\": \"Antalya\",\r\n                \"state\": \"Konyaltı\",\r\n                \"postal_code\": \"07070\",\r\n                \"country\": \"Turkey\"\r\n            }\r\n        },\r\n        \"invoice\": {\r\n            \"id\": \"12\",\r\n            \"first_name\": \"abucehil\",\r\n            \"last_name\": \"sıddık\",\r\n            \"price\": \"32.85\",\r\n            \"quantity\": \"3\",\r\n            \"merchant_reference\": \"hasikome\"\r\n        }\r\n    }\r\n} ",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/payment/create",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"payment",
+										"create"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						}
+					]
+				},
+				{
+					"name": "capture",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"capture\": {\r\n        \"amount\": 10,\r\n        \"currency\": \"EUR\",\r\n        \"payment_instrument\": {\r\n            \"card\": {\r\n                \"holder\": \"Mahmut GÜLERCE\",\r\n                \"number\": \"5549603469426017\",\r\n                \"cvc\": \"916\",\r\n                \"expire_month\": 1,\r\n                \"expire_year\": 27\r\n            }\r\n        } \r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/payment/capture/ekpIVEo0TWlpazhiQnVBZjRwWk4wQT09",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"payment",
+								"capture",
+								"ekpIVEo0TWlpazhiQnVBZjRwWk4wQT09"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "capture",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"merchant_url\":\"https://eticsoft.com\",\r\n    \"capture\": {\r\n        \"gateway\":\"Akbank\",\r\n        \"installment\": 1,\r\n        \"amount\":300.2,\r\n        \"payment_instrument\": {\r\n            \"card\": {\r\n                \"holder\": \"Mahmut GÜLERCE\",\r\n                \"number\": 5351770707589598,\r\n                \"cvc\": \"123\",\r\n                \"expire_month\": 12,\r\n                \"expire_year\": 2023\r\n            }\r\n        }\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/v1/payment/capture/payment_Zm9wWEhKS04xazkybjZraHJnMUVIQT09",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"v1",
+										"payment",
+										"capture",
+										"payment_Zm9wWEhKS04xazkybjZraHJnMUVIQT09"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "html",
+							"header": [
+								{
+									"key": "Host",
+									"value": "127.0.0.1:80"
+								},
+								{
+									"key": "Date",
+									"value": "Fri, 23 Feb 2024 11:34:15 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.2"
+								},
+								{
+									"key": "Content-type",
+									"value": "text/html; charset=UTF-8"
+								}
+							],
+							"cookie": [],
+							"body": "<form id=\"est_form\" action=\"https://istest.asseco-see.com.tr/fim/est3Dgate\" method=\"post\" id=\"three_d_form\">\n    <input type=\"hidden\" name=\"clientid\" value=\"usr1\">\n    <input type=\"hidden\" name=\"amount\" value=\"300.2\">\n    <input type=\"hidden\" name=\"okurl\" value=\"https://eticsoft.com/module/sanalpospro/payment?status=ok&capture=capture_Zm9wWEhKS04xazkybjZraHJnMUVIQT09\">\n    <input type=\"hidden\" name=\"failUrl\" value=\"https://eticsoft.com/module/sanalpospro/payment?status=fail&capture=capture_Zm9wWEhKS04xazkybjZraHJnMUVIQT09\">\n    <input type=\"hidden\" name=\"TranType\" value=\"Auth\">\n    <input type=\"hidden\" name=\"Instalment\" value=\"\">\n    <input type=\"hidden\" name=\"callbackUrl\" value=\"https://eticsoft.com/module/sanalpospro/payment?status=ok&capture=capture_Zm9wWEhKS04xazkybjZraHJnMUVIQT09\">\n    <input type=\"hidden\" name=\"currency\" value=\"826\">\n    <input type=\"hidden\" name=\"rnd\" value=\"0.15203800 1708688055\">\n    <input type=\"hidden\" name=\"storetype\" value=\"3d\">\n    <input type=\"hidden\" name=\"hashAlgorithm\" value=\"ver3\">\n    <input type=\"hidden\" name=\"lang\" value=\"tr\">\n    <input type=\"hidden\" name=\"BillToName\" value=\"Auth\">\n    <input type=\"hidden\" name=\"BillToCompany\" value=\"Auth\">\n    <input type=\"hidden\" name=\"cc_name\" value=\"Mahmut GÜLERCE\">\n    <input type=\"hidden\" name=\"pan\" value=\"5351770707589598\">\n    <input type=\"hidden\" name=\"cv2\" value=\"123\">\n    <input type=\"hidden\" name=\"Ecom_Payment_Card_ExpDate_Year\" value=\"2023\">\n    <input type=\"hidden\" name=\"Ecom_Payment_Card_ExpDate_Month\" value=\"12\">\n    <input type=\"hidden\" name=\"cardType\" value=\"MasterCard\">\n    <input type=\"hidden\" name=\"HASH\" value=\"KR+knTYE1ElenzuKcZJIprfKFId9d4lu/ktWavYtxoLiyFDow1sbnQ0feFuvElWFLZASdzxJ1+VIAs0dHnt99w==\">\n</form>\n<script>document.getElementById(\"three_d_form\").submit();</script>"
+						}
+					]
+				},
+				{
+					"name": "refund",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}/payment/refund",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"payment",
+								"refund"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "cancel",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}/payment/cancel/UlV6eU1oL2Yzd2tUQWxNWThGR1duZz09",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"payment",
+								"cancel",
+								"UlV6eU1oL2Yzd2tUQWxNWThGR1duZz09"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getCustomMethod",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{ \r\n    \"data\": {    \r\n        \"method\": \"iframe\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/payment/getCustomMethod/{gateway}/{payment_token}",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"payment",
+								"getCustomMethod",
+								"{gateway}",
+								"{payment_token}"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "iframe Ipara",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{ \r\n    \"data\": {    \r\n        \"method\": \"iframe\"\r\n    }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/payment/getCustomMethod/ipara/eEFsY3NhajlVK3VtQ2NVamI4U2tOdz09",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"payment",
+										"getCustomMethod",
+										"ipara",
+										"eEFsY3NhajlVK3VtQ2NVamI4U2tOdz09"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						}
+					]
+				},
+				{
+					"name": "list",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"pagination\": {\r\n        \"page\": 1,\r\n        \"items_per_page\": 25,\r\n        \"order_by\": \"date_create\",\r\n        \"order_type\": \"DESC\"\r\n    },\r\n    \"search\": [\r\n        {\r\n            \"where\": \"date_create\",\r\n            \"operator\": \"gt\",\r\n            \"what\": \"2022-07-08 20:37:50\"\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/payment/list",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"payment",
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "retrieve",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}/payment/retrieve/2552",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"payment",
+								"retrieve",
+								"2552"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getbytoken",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{api_base_url}}/payment/getbytoken/TlJ4eGZGTXZBaHRqYUgrYUJHNnJkUT09",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"payment",
+								"getbytoken",
+								"TlJ4eGZGTXZBaHRqYUgrYUJHNnJkUT09"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "System API",
+			"item": [
+				{
+					"name": "ApiLog",
+					"item": [
+						{
+							"name": "create",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"id\": \"18ff74ed872-231c\",\n    \"id_user\": 1001,\n    \"id_token\": 6,\n    \"obj_name\": \"Transaction\",\n    \"obj_id\": \"672\",\n    \"id_server\": \"P1L1-UAP-PRX-A1\",\n    \"id_api_server\": \"P1L2-UAP-APP-A1\",\n    \"client_request\": {\n        \"method\": \"POST\",\n        \"path\": \"\\/payment\\/create\",\n        \"time\": 1717841090,\n        \"body\": \"\",\n        \"headers\": \"{\\\"Host\\\":\\\"api.paythor.com\\\",\\\"Connection\\\":\\\"Keep-Alive\\\",\\\"accept-encoding\\\":\\\"gzip, br\\\",\\\"X-Forwarded-For\\\":\\\"2a02:ff0:1003:a61:c833:3ad1:3b7c:2a53\\\",\\\"CF-RAY\\\":\\\"89080f603bfab67c-IST\\\",\\\"Content-Length\\\":\\\"130\\\",\\\"X-Forwarded-Proto\\\":\\\"https\\\",\\\"CF-Visitor\\\":\\\"{\\\\\\\"scheme\\\\\\\":\\\\\\\"https\\\\\\\"}\\\",\\\"sec-ch-ua\\\":\\\"\\\\\\\"Google Chrome\\\\\\\";v=\\\\\\\"125\\\\\\\", \\\\\\\"Chromium\\\\\\\";v=\\\\\\\"125\\\\\\\", \\\\\\\"Not.A\\\\\\/Brand\\\\\\\";v=\\\\\\\"24\\\\\\\"\\\",\\\"sec-ch-ua-mobile\\\":\\\"?0\\\",\\\"authorization\\\":\\\"Bearer token_Q1FmWUZpVDRpSWZ2d1o3Q1JvUzNwRjZXZDNiUEtZdThUaFZvTklvS01qSXB1RkFrdmFSK2ZTczFSNUVCMXA4ZA\\\",\\\"user-agent\\\":\\\"Mozilla\\\\\\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\\\\\\/537.36 (KHTML, like Gecko) Chrome\\\\\\/125.0.0.0 Safari\\\\\\/537.36\\\",\\\"content-type\\\":\\\"application\\\\\\/x-www-form-urlencoded; charset=UTF-8\\\",\\\"accept\\\":\\\"*\\\\\\/*\\\",\\\"x-requested-with\\\":\\\"XMLHttpRequest\\\",\\\"sec-ch-ua-platform\\\":\\\"\\\\\\\"Windows\\\\\\\"\\\",\\\"origin\\\":\\\"https:\\\\\\/\\\\\\/api.paythor.com\\\",\\\"sec-fetch-site\\\":\\\"same-origin\\\",\\\"sec-fetch-mode\\\":\\\"cors\\\",\\\"sec-fetch-dest\\\":\\\"empty\\\",\\\"referer\\\":\\\"https:\\\\\\/\\\\\\/api.paythor.com\\\\\\/test\\\\\\/payment\\\\\\/create.php\\\",\\\"accept-language\\\":\\\"en-US,en;q=0.9,tr;q=0.8\\\",\\\"priority\\\":\\\"u=1, i\\\",\\\"CF-Connecting-IP\\\":\\\"2a02:ff0:1003:a61:c833:3ad1:3b7c:2a53\\\",\\\"CDN-Loop\\\":\\\"cloudflare\\\",\\\"CF-IPCountry\\\":\\\"TR\\\"}\"\n    },\n    \"api_request\": {\n        \"method\": \"POST\",\n        \"path\": \"\\/payment\\/create\\/\",\n        \"time\": 1717841090,\n        \"body\": {\n            \"payment\": {\n                \"amount\": 138.8,\n                \"currency\": \"TRY\",\n                \"buyer_fee\": 0,\n                \"method\": \"creditcard\"\n            }\n        },\n        \"headers\": [\n            \"Authorization: Bearer token_Q1FmWUZpVDRpSWZ2d1o3Q1JvUzNwRjZXZDNiUEtZdThUaFZvTklvS01qSXB1RkFrdmFSK2ZTczFSNUVCMXA4ZA\",\n            \"etcprox_proxy_server_id:P1L1-UAP-PRX-A1\",\n            \"etcprox_request_path:\\/payment\\/create\",\n            \"etcprox_request_method:POST\",\n            \"etcprox_request_ip:172.69.199.193\",\n            \"etcprox_request_agent:\",\n            \"etcprox_request_time:1717841090.6699\",\n            \"etcprox_request_id:18ff74ed872-231c\",\n            \"Content-Type: application\\/json\"\n        ]\n    },\n    \"api_response\": {\n        \"status\": 200,\n        \"body\": \"{\\\"schema\\\":\\\"transaction\\\",\\\"message\\\":\\\"Transaction created\\\",\\\"transaction\\\":{\\\"id\\\":672,\\\"amount\\\":\\\"138.80\\\",\\\"currency\\\":\\\"TRY\\\",\\\"status\\\":\\\"created\\\",\\\"merchant_reference\\\":\\\"256000-17178410907503\\\",\\\"buyer_fee\\\":\\\"0.00\\\",\\\"gateway_fee\\\":\\\"0.00\\\",\\\"created_at\\\":\\\"2024-06-08T10:04:50.000000Z\\\"}}\",\n        \"headers\": null,\n        \"time\": 1717841090\n    },\n    \"client_response\": {\n        \"status\": 200,\n        \"body\": \"{\\\"schema\\\":\\\"transaction\\\",\\\"message\\\":\\\"Transaction created\\\",\\\"transaction\\\":{\\\"id\\\":672,\\\"amount\\\":\\\"138.80\\\",\\\"currency\\\":\\\"TRY\\\",\\\"status\\\":\\\"created\\\",\\\"merchant_reference\\\":\\\"256000-17178410907503\\\",\\\"buyer_fee\\\":\\\"0.00\\\",\\\"gateway_fee\\\":\\\"0.00\\\",\\\"created_at\\\":\\\"2024-06-08T10:04:50.000000Z\\\",\\\"payment_token\\\":\\\"pt_R3FSenBtdG9KT2JpTE0xbVF6NnZNekxlb2UrNU5tUk0xMzd0clRCemhncz0\\\",\\\"payment_link\\\":\\\"https:\\\\\\/\\\\\\/pay.paythor.com\\\\\\/payment\\\\\\/capture\\\\\\/pt_R3FSenBtdG9KT2JpTE0xbVF6NnZNekxlb2UrNU5tUk0xMzd0clRCemhncz0\\\"}}\",\n        \"headers\": {\n            \"Server\": \"PayThor Proxy UserAPI A1\",\n            \"X-Powered-By\": \"EticSoft\",\n            \"Content-type\": \"application\\/json; charset=utf-8\",\n            \"Allow\": \"GET, POST, DELETE, OPTIONS\",\n            \"Access-Control-Allow-Methods\": \"GET, POST, DELETE, OPTIONS\",\n            \"Access-Control-Allow-Origin\": \"*\",\n            \"Access-Control-Allow-Headers\": \"*\"\n        },\n        \"time\": 1717841090\n    },\n    \"date_create\": \"2024-06-08 10:04:50\",\n    \"route\": \"\\/payment\\/create\",\n    \"status\": 404,\n    \"ip\": \"172.69.199.193\",\n    \"timeline\": {\n        \"client_req_start\": 1717841090.674785,\n        \"client_pre_cost\": 0.008031129837036133,\n        \"client_post_cost\": 0.10187005996704102,\n        \"proxy_req_start\": 1717841090.682816,\n        \"proxy_req_cost\": 0.09346985816955566,\n        \"proxy_req_end\": 1717841090.776286,\n        \"client_res_end\": 1717841090.776572\n    }\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/v1/apilog/create",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"v1",
+										"apilog",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "getApiLog",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{api_base_url}}/v1/apilog/13",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"v1",
+										"apilog",
+										"13"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "unused",
+					"item": [
+						{
+							"name": "Platform {Not in Use}",
+							"item": [
+								{
+									"name": "list",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true,
+										"disableUrlEncoding": false
+									},
+									"request": {
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{api_base_url}}/v1/platform/list/",
+											"host": [
+												"{{api_base_url}}"
+											],
+											"path": [
+												"v1",
+												"platform",
+												"list",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "search(Draft)",
+									"protocolProfileBehavior": {
+										"disableUrlEncoding": false
+									},
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"head\":{\r\n        \"auth_type\":\"token\",\r\n        \"user_type\":\"user\",\r\n        \"token\":\"{{token}}\"\r\n    },\r\n    \"body\":{}\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{api_base_url}}/v1/platform/search/",
+											"host": [
+												"{{api_base_url}}"
+											],
+											"path": [
+												"v1",
+												"platform",
+												"search",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "retrieve",
+									"protocolProfileBehavior": {
+										"disableUrlEncoding": false
+									},
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{api_base_url}}/v1/platform/retrieve/ETP-MST-ADM-V010",
+											"host": [
+												"{{api_base_url}}"
+											],
+											"path": [
+												"v1",
+												"platform",
+												"retrieve",
+												"ETP-MST-ADM-V010"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "test",
+							"item": [
+								{
+									"name": "program",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true,
+										"disableUrlEncoding": false
+									},
+									"request": {
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{api_base_url}}/v1/program/index/",
+											"host": [
+												"{{api_base_url}}"
+											],
+											"path": [
+												"v1",
+												"program",
+												"index",
+												""
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Product",
+							"item": [
+								{
+									"name": "add",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n        \"name\": \"Sıvı Ayçiçek Yağ 1 LT\",\r\n        \"sale_price\": 40.00,\r\n        \"purchase_price\":30,\r\n        \"barcode\":\"A123456A\",\r\n        \"unit_type\":\"item\",\r\n        \"tax_rate\":18,\r\n        \"color\":\"none\",\r\n        \"stock\":15,\r\n        \"image\":\"aaaa\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{api_base_url}}/v1/product/add/",
+											"host": [
+												"{{api_base_url}}"
+											],
+											"path": [
+												"v1",
+												"product",
+												"add",
+												""
+											],
+											"query": [
+												{
+													"key": "",
+													"value": "",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "list",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{api_base_url}}/v1/product/list/",
+											"host": [
+												"{{api_base_url}}"
+											],
+											"path": [
+												"v1",
+												"product",
+												"list",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "search",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"body\": {\r\n        \"product_query\": {\r\n            \"search\": {\r\n                \"barcode\": \"120454654654654\"\r\n            }\r\n        }\r\n    }\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{api_base_url}}/v1/product/search/",
+											"host": [
+												"{{api_base_url}}"
+											],
+											"path": [
+												"v1",
+												"product",
+												"search",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "retrieve",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{api_base_url}}/v1/product/retrieve/kdSN8H2zUkSf3LWOSNFP",
+											"host": [
+												"{{api_base_url}}"
+											],
+											"path": [
+												"v1",
+												"product",
+												"retrieve",
+												"kdSN8H2zUkSf3LWOSNFP"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "update",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"head\":{\r\n        \"auth_type\":\"token\",\r\n        \"user_type\":\"user\",\r\n        \"token\":\"{{token}}\"\r\n    },\r\n    \"body\":{\r\n        \"product\" : {\r\n            \"id\":2,\r\n            \"name\": \"Fanta Kutu\",\r\n            \"price\": 5,\r\n            \"quantity\": 15\r\n        }\r\n    }\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{api_base_url}}/v1/product/update/",
+											"host": [
+												"{{api_base_url}}"
+											],
+											"path": [
+												"v1",
+												"product",
+												"update",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "delete",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"head\":{\r\n        \"auth_type\":\"token\",\r\n        \"user_type\":\"user\",\r\n        \"token\":\"{{token}}\"\r\n    },\r\n    \"body\":{\r\n        \"product_query\" : {\r\n            \"id\": 1\r\n        }\r\n    }\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{api_base_url}}/v1/product/delete/",
+											"host": [
+												"{{api_base_url}}"
+											],
+											"path": [
+												"v1",
+												"product",
+												"delete",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "updatePaymentOptions",
+									"protocolProfileBehavior": {
+										"disableUrlEncoding": false
+									},
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n   \"payment_options\": {\r\n        \"installments\": {\r\n            \"axess\": [\r\n                {\r\n                    \"months\": 2,\r\n                    \"gateway_fee_percent\": 3.25,\r\n                    \"buyer_fee_percent\": 5,\r\n                    \"gateway\": \"Ipara\"\r\n                },\r\n                {\r\n                    \"months\": 3,\r\n                    \"gateway_fee_percent\": 4.3545,\r\n                    \"buyer_fee_percent\": 6,\r\n                    \"gateway\": \"Ipara\"\r\n                }\r\n            ],\r\n            \"bonus\": [\r\n                {\r\n                    \"months\": 3,\r\n                    \"gateway_fee_percent\": 4.45,\r\n                    \"buyer_fee_percent\": 5,\r\n                    \"gateway\": \"Ipara\"\r\n                }\r\n            ]\r\n        }\r\n    }\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{api_base_url}}/v1/merchantplatform/updatePaymentOptions/",
+											"host": [
+												"{{api_base_url}}"
+											],
+											"path": [
+												"v1",
+												"merchantplatform",
+												"updatePaymentOptions",
+												""
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "getPaymentOptions",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"disableUrlEncoding": false
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/v1/merchantplatform/getPaymentOptions/ETP-MER-ADM-v100",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"v1",
+										"merchantplatform",
+										"getPaymentOptions",
+										"ETP-MER-ADM-v100"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "payment",
+					"item": [
+						{
+							"name": "validate/tds",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"validate\": {\r\n        \"data\": {\r\n            \"_post\": {\r\n                \"key\":\"val\"\r\n            },\r\n            \"_get\":  {\r\n                \"key\":\"val\"\r\n            },\r\n            \"_oth\":  {\r\n                \"key\":\"val\"\r\n            }\r\n        }\r\n    }\r\n}\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{api_base_url}}/v1/payment/validate/tds/<id_process>",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"v1",
+										"payment",
+										"validate",
+										"tds",
+										"<id_process>"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Process Retrieve",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{api_base_url}}/v1/payment/process/retrieve/192",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"v1",
+										"payment",
+										"process",
+										"retrieve",
+										"192"
+									],
+									"query": [
+										{
+											"key": "process için retrieve",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Api Create",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": \"18ff74ed872-231c\",\n    \"id_user\": 1001,\n    \"id_token\": 6,\n    \"obj_name\": \"Transaction\",\n    \"obj_id\": \"672\",\n    \"id_server\": \"P1L1-UAP-PRX-A1\",\n    \"id_api_server\": \"P1L2-UAP-APP-A1\",\n    \"client_request\": {\n        \"method\": \"POST\",\n        \"path\": \"\\/payment\\/create\",\n        \"time\": 1717841090,\n        \"body\": \"\",\n        \"headers\": {\n            \"Host\": \"api.paythor.com\",\n            \"Connection\": \"Keep-Alive\",\n            \"accept-encoding\": \"gzip, br\",\n            \"X-Forwarded-For\": \"2a02:ff0:1003:a61:c833:3ad1:3b7c:2a53\",\n            \"CF-RAY\": \"89080f603bfab67c-IST\",\n            \"Content-Length\": \"130\",\n            \"X-Forwarded-Proto\": \"https\",\n            \"CF-Visitor\": \"{\\\"scheme\\\":\\\"https\\\"}\",\n            \"sec-ch-ua\": \"\\\"Google Chrome\\\";v=\\\"125\\\", \\\"Chromium\\\";v=\\\"125\\\", \\\"Not.A\\\\/Brand\\\";v=\\\"24\\\"\",\n            \"sec-ch-ua-mobile\": \"?0\",\n            \"authorization\": \"Bearer token_Q1FmWUZpVDRpSWZ2d1o3Q1JvUzNwRjZXZDNiUEtZdThUaFZvTklvS01qSXB1RkFrdmFSK2ZTczFSNUVCMXA4ZA\",\n            \"user-agent\": \"Mozilla\\\\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\\\\/537.36 (KHTML, like Gecko) Chrome\\\\/125.0.0.0 Safari\\\\/537.36\",\n            \"content-type\": \"application\\\\/x-www-form-urlencoded; charset=UTF-8\",\n            \"accept\": \"*\\\\/*\",\n            \"x-requested-with\": \"XMLHttpRequest\",\n            \"sec-ch-ua-platform\": \"\\\"Windows\\\"\",\n            \"origin\": \"https:\\\\/\\\\/api.paythor.com\",\n            \"sec-fetch-site\": \"same-origin\",\n            \"sec-fetch-mode\": \"cors\",\n            \"sec-fetch-dest\": \"empty\",\n            \"referer\": \"https:\\\\/\\\\/api.paythor.com\\\\/test\\\\/payment\\\\/create.php\",\n            \"accept-language\": \"en-US,en;q=0.9,tr;q=0.8\",\n            \"priority\": \"u=1, i\",\n            \"CF-Connecting-IP\": \"2a02:ff0:1003:a61:c833:3ad1:3b7c:2a53\",\n            \"CDN-Loop\": \"cloudflare\",\n            \"CF-IPCountry\": \"TR\"\n        }\n    },\n    \"api_request\": {\n        \"method\": \"POST\",\n        \"path\": \"\\/payment\\/create\\/\",\n        \"time\": 1717841090,\n        \"body\": {\n            \"payment\": {\n                \"amount\": 138.8,\n                \"currency\": \"TRY\",\n                \"buyer_fee\": 0,\n                \"method\": \"creditcard\"\n            }\n        },\n        \"headers\": [\n            \"Authorization: Bearer token_Q1FmWUZpVDRpSWZ2d1o3Q1JvUzNwRjZXZDNiUEtZdThUaFZvTklvS01qSXB1RkFrdmFSK2ZTczFSNUVCMXA4ZA\",\n            \"etcprox_proxy_server_id:P1L1-UAP-PRX-A1\",\n            \"etcprox_request_path:\\/payment\\/create\",\n            \"etcprox_request_method:POST\",\n            \"etcprox_request_ip:172.69.199.193\",\n            \"etcprox_request_agent:\",\n            \"etcprox_request_time:1717841090.6699\",\n            \"etcprox_request_id:18ff74ed872-231c\",\n            \"Content-Type: application\\/json\"\n        ]\n    },\n    \"api_response\": {\n        \"status\": 200,\n        \"body\": {\n            \"schema\": \"transaction\",\n            \"message\": \"Transaction created\",\n            \"transaction\": {\n                \"id\": 672,\n                \"amount\": \"138.80\",\n                \"currency\": \"TRY\",\n                \"status\": \"created\",\n                \"merchant_reference\": \"256000-17178410907503\",\n                \"buyer_fee\": \"0.00\",\n                \"gateway_fee\": \"0.00\",\n                \"created_at\": \"2024-06-08T10:04:50.000000Z\"\n            }\n        },\n        \"headers\": null,\n        \"time\": 1717841090\n    },\n    \"client_response\": {\n        \"status\": 200,\n        \"body\": {\n            \"schema\": \"transaction\",\n            \"message\": \"Transaction created\",\n            \"transaction\": {\n                \"id\": 672,\n                \"amount\": \"138.80\",\n                \"currency\": \"TRY\",\n                \"status\": \"created\",\n                \"merchant_reference\": \"256000-17178410907503\",\n                \"buyer_fee\": \"0.00\",\n                \"gateway_fee\": \"0.00\",\n                \"created_at\": \"2024-06-08T10:04:50.000000Z\",\n                \"payment_token\": \"pt_R3FSenBtdG9KT2JpTE0xbVF6NnZNekxlb2UrNU5tUk0xMzd0clRCemhncz0\",\n                \"payment_link\": \"https:\\\\/\\\\/pay.paythor.com\\\\/payment\\\\/capture\\\\/pt_R3FSenBtdG9KT2JpTE0xbVF6NnZNekxlb2UrNU5tUk0xMzd0clRCemhncz0\"\n            }\n        },\n        \"headers\": {\n            \"Server\": \"PayThor Proxy UserAPI A1\",\n            \"X-Powered-By\": \"EticSoft\",\n            \"Content-type\": \"application\\/json; charset=utf-8\",\n            \"Allow\": \"GET, POST, DELETE, OPTIONS\",\n            \"Access-Control-Allow-Methods\": \"GET, POST, DELETE, OPTIONS\",\n            \"Access-Control-Allow-Origin\": \"*\",\n            \"Access-Control-Allow-Headers\": \"*\"\n        },\n        \"time\": 1717841090\n    },\n    \"date_create\": \"2024-06-08 10:04:50\",\n    \"route\": \"\\/payment\\/create\",\n    \"status\": 404,\n    \"ip\": \"172.69.199.193\",\n    \"timeline\": {\n        \"client_req_start\": 1717841090.674785,\n        \"client_pre_cost\": 0.008031129837036133,\n        \"client_post_cost\": 0.10187005996704102,\n        \"proxy_req_start\": 1717841090.682816,\n        \"proxy_req_cost\": 0.09346985816955566,\n        \"proxy_req_end\": 1717841090.776286,\n        \"client_res_end\": 1717841090.776572\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/v1/apilog/create",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"v1",
+								"apilog",
+								"create"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Process",
+			"item": [
+				{
+					"name": "validate/tds",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"validate\": {\r\n      \"data\": {\r\n        \"_post\": {\r\n          \"echo\": null,\r\n          \"result\": \"0\",\r\n          \"amount\": \"13880\",\r\n          \"publicKey\": \"BVR06D4R89806Y0\",\r\n          \"orderId\": \"256000-17181023567869\",\r\n          \"mode\": \"T\",\r\n          \"errorCode\": \"964\",\r\n          \"errorMessage\": \"\\u00d6deme i\\u015fleminizde kullanm\\u0131\\u015f oldu\\u011funuz kart g\\u00fcvenlik sebebiyle engellenmi\\u015ftir.\",\r\n          \"transactionDate\": \"2024-06-11 13:40:59\",\r\n          \"hash\": \"StKea4OOkLSrE8DaHC0FRhVHur0=\"\r\n        },\r\n        \"_get\": {\r\n          \"q\": \"payment\\/validate\\/tds\\/WHEySUEvaGtzbEREWXFYVDYveFpEZz09\"\r\n        },\r\n        \"_req\": {\r\n          \"q\": \"payment\\/validate\\/tds\\/WHEySUEvaGtzbEREWXFYVDYveFpEZz09\",\r\n          \"echo\": null,\r\n          \"result\": \"0\",\r\n          \"amount\": \"13880\",\r\n          \"publicKey\": \"BVR06D4R89806Y0\",\r\n          \"orderId\": \"256000-17181023567869\",\r\n          \"mode\": \"T\",\r\n          \"errorCode\": \"964\",\r\n          \"errorMessage\": \"\\u00d6deme i\\u015fleminizde kullanm\\u0131\\u015f oldu\\u011funuz kart g\\u00fcvenlik sebebiyle engellenmi\\u015ftir.\",\r\n          \"transactionDate\": \"2024-06-11 13:40:59\",\r\n          \"hash\": \"StKea4OOkLSrE8DaHC0FRhVHur0=\"\r\n        }\r\n      }\r\n    }\r\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/process/validate/tds/bmIrZ2xzZE85ZlY0YmJGWk0ybTJCN05XV3l0bjkyK0c0Tkd1TkllRXRIdz0",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"process",
+								"validate",
+								"tds",
+								"bmIrZ2xzZE85ZlY0YmJGWk0ybTJCN05XV3l0bjkyK0c0Tkd1TkllRXRIdz0"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "retrieve",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "ETC-PROGRAM-ID",
+								"value": "{{ETC-PROGRAM-ID}}",
+								"type": "text"
+							},
+							{
+								"key": "ETC-APP-ID",
+								"value": "{{ETC-APP-ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"validate\": {\r\n      \"data\": {\r\n        \"_post\": {\r\n          \"echo\": null,\r\n          \"result\": \"0\",\r\n          \"amount\": \"13880\",\r\n          \"publicKey\": \"BVR06D4R89806Y0\",\r\n          \"orderId\": \"256000-17181023567869\",\r\n          \"mode\": \"T\",\r\n          \"errorCode\": \"964\",\r\n          \"errorMessage\": \"\\u00d6deme i\\u015fleminizde kullanm\\u0131\\u015f oldu\\u011funuz kart g\\u00fcvenlik sebebiyle engellenmi\\u015ftir.\",\r\n          \"transactionDate\": \"2024-06-11 13:40:59\",\r\n          \"hash\": \"StKea4OOkLSrE8DaHC0FRhVHur0=\"\r\n        },\r\n        \"_get\": {\r\n          \"q\": \"payment\\/validate\\/tds\\/WHEySUEvaGtzbEREWXFYVDYveFpEZz09\"\r\n        },\r\n        \"_req\": {\r\n          \"q\": \"payment\\/validate\\/tds\\/WHEySUEvaGtzbEREWXFYVDYveFpEZz09\",\r\n          \"echo\": null,\r\n          \"result\": \"0\",\r\n          \"amount\": \"13880\",\r\n          \"publicKey\": \"BVR06D4R89806Y0\",\r\n          \"orderId\": \"256000-17181023567869\",\r\n          \"mode\": \"T\",\r\n          \"errorCode\": \"964\",\r\n          \"errorMessage\": \"\\u00d6deme i\\u015fleminizde kullanm\\u0131\\u015f oldu\\u011funuz kart g\\u00fcvenlik sebebiyle engellenmi\\u015ftir.\",\r\n          \"transactionDate\": \"2024-06-11 13:40:59\",\r\n          \"hash\": \"StKea4OOkLSrE8DaHC0FRhVHur0=\"\r\n        }\r\n      }\r\n    }\r\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_base_url}}/v1/process/retrieve/301",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"v1",
+								"process",
+								"retrieve",
+								"301"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getbytoken",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{api_base_url}}/process/getbytoken/{process_token}",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"process",
+								"getbytoken",
+								"{process_token}"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "getbytoken",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{api_base_url}}/process/getbytoken/M1cxeDZ6YVRSRTRvemlrUFc4ODR1WXlsVTI5MjFacTZpK3VKTVUvMUREQT0",
+									"host": [
+										"{{api_base_url}}"
+									],
+									"path": [
+										"process",
+										"getbytoken",
+										"M1cxeDZ6YVRSRTRvemlrUFc4ODR1WXlsVTI5MjFacTZpK3VKTVUvMUREQT0"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Document",
+			"item": [
+				{
+					"name": "Create",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file_type",
+									"value": "tax_certificate",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{api_base_url}}/document/upload",
+							"host": [
+								"{{api_base_url}}"
+							],
+							"path": [
+								"document",
+								"upload"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create cdn",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "postman-cloud:///1ef7f273-22f0-4890-991b-9824982503b9"
+								},
+								{
+									"key": "file_type",
+									"value": "tax_certificate",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://128.140.95.68/document/upload",
+							"protocol": "http",
+							"host": [
+								"128",
+								"140",
+								"95",
+								"68"
+							],
+							"path": [
+								"document",
+								"upload"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "token_T3pMbkhBbURMQmp4WnB1NEkyL0hzLy9pOW9CbWh0aFlqWVBoVitXZVBCT0wwcG1rRGdPS1ZpNDE1UERueGJ0S1NaRWluUHBpNE5SVEdjYVcxamVTN0E9PQ",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "api_base_url",
+			"value": "https://api.paythor.com/",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "token_Q3JVMTRoeHJBZUhtcUxFSS9aUHFra1BqbWpLVFUvc1V1TDRIOFR3bWVMQUw5TjRyNCtKQzN2eDN4QnBoZlU4UG9HOFY0Qm5OYVRhcGk4cmNidGUyVXNmZzBWVk4wK2Vxbmg1NnRwTk1mL2s9",
+			"type": "string"
+		},
+		{
+			"key": "uuid",
+			"value": "85d4795f-52fd-4402-bca8-87f7d23ac165",
+			"type": "string",
+			"disabled": true
+		},
+		{
+			"key": "ETC-PROGRAM-ID",
+			"value": "3",
+			"type": "string"
+		},
+		{
+			"key": "ETC-APP-ID",
+			"value": "99",
+			"type": "string"
+		},
+		{
+			"key": "Etc-Program-Id",
+			"value": "3",
+			"type": "string"
+		}
+	]
+}

@@ -20,9 +20,10 @@
     },
     "version": "2.4.7-p3",
     "require": {
-        "magento/product-community-edition": "2.4.7-p3",
+        "eticsoft/paythor-client": "@dev",
+        "magento/composer-dependency-version-audit-plugin": "~0.1",
         "magento/composer-root-update-plugin": "^2.0.4",
-        "magento/composer-dependency-version-audit-plugin": "~0.1"
+        "magento/product-community-edition": "2.4.7-p3"
     },
     "autoload": {
         "exclude-from-classmap": [
@@ -73,12 +74,16 @@
     },
     "minimum-stability": "stable",
     "prefer-stable": true,
-    "repositories": [
-        {
+    "repositories": {
+        "eticsoft-paythor": {
+            "type": "path",
+            "url": "packages/eticsoft-paythor-client"
+        },
+        "0": {
             "type": "composer",
             "url": "https://repo.magento.com/"
         }
-    ],
+    },
     "extra": {
         "magento-force": "override"
     }

@@ -1,0 +1,32 @@
+{
+    "name": "eticsoft/paythor-client",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Eticsoft\\PaythorClient\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Mahmut GÜLERCE",
+            "email": "mahmut@eticsoft.com"
+        },
+        {
+            "name": "Fahrettin Rıza ERGIN",
+            "email": "f.rizaergin@eticsoft.com"
+        },
+        {
+            "name": "Doğukan KURT",
+            "email": "dogukan.kurt@eticsoft.com"
+        },
+        {
+            "name": "Ahmet Kaan OZGUR",
+            "email": "ahmetkaan.ozgur@eticsoft.com"
+        },
+        {
+            "name": "Eticsoft",
+            "email": "info@eticsoft.com"
+        }
+    ]
+}

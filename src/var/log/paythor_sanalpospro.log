@@ -268,3 +268,458 @@
 #24 /var/www/html/vendor/magento/framework/App/Bootstrap.php(264): Magento\\Framework\\App\\Http\\Interceptor->launch()
 #25 /var/www/html/pub/index.php(30): Magento\\Framework\\App\\Bootstrap->run(Object(Magento\\Framework\\App\\Http\\Interceptor))
 #26 {main}"} []
+[2026-04-22T08:11:13.663958+00:00] paythor_sanalpospro.ERROR: Paythor HTTP createPayment failed {"order":"000000011","message":"Could not resolve host: sandbox.paythor.com"} []
+[2026-04-22T08:11:13.664459+00:00] paythor_sanalpospro.ERROR: Paythor Create controller failure {"order_id":11,"message":"Paythor gateway error: Could not resolve host: sandbox.paythor.com","trace":"#0 /var/www/html/app/code/Paythor/SanalPosPro/Controller/Payment/Create.php(114): Paythor\\SanalPosPro\\Model\\Api\\PaythorAdapter->createPayment(Object(Magento\\Sales\\Model\\Order\\Interceptor), 'https://magento...')
+#1 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(58): Paythor\\SanalPosPro\\Controller\\Payment\\Create->execute()
+#2 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(138): Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor->___callParent('execute', Array)
+#3 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(153): Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor->Magento\\Framework\\Interception\\{closure}()
+#4 /var/www/html/generated/code/Paythor/SanalPosPro/Controller/Payment/Create/Interceptor.php(23): Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor->___callPlugins('execute', Array, Array)
+#5 /var/www/html/vendor/magento/framework/App/FrontController.php(248): Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor->execute()
+#6 /var/www/html/vendor/magento/framework/App/FrontController.php(212): Magento\\Framework\\App\\FrontController->getActionResponse(Object(Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor), Object(Magento\\Framework\\App\\Request\\Http))
+#7 /var/www/html/vendor/magento/framework/App/FrontController.php(146): Magento\\Framework\\App\\FrontController->processRequest(Object(Magento\\Framework\\App\\Request\\Http), Object(Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor))
+#8 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(58): Magento\\Framework\\App\\FrontController->dispatch(Object(Magento\\Framework\\App\\Request\\Http))
+#9 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(138): Magento\\Framework\\App\\FrontController\\Interceptor->___callParent('dispatch', Array)
+#10 /var/www/html/vendor/magento/module-store/App/FrontController/Plugin/RequestPreprocessor.php(99): Magento\\Framework\\App\\FrontController\\Interceptor->Magento\\Framework\\Interception\\{closure}(Object(Magento\\Framework\\App\\Request\\Http))
+#11 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(135): Magento\\Store\\App\\FrontController\\Plugin\\RequestPreprocessor->aroundDispatch(Object(Magento\\Framework\\App\\FrontController\\Interceptor), Object(Closure), Object(Magento\\Framework\\App\\Request\\Http))
+#12 /var/www/html/vendor/magento/module-page-cache/Model/App/FrontController/BuiltinPlugin.php(76): Magento\\Framework\\App\\FrontController\\Interceptor->Magento\\Framework\\Interception\\{closure}(Object(Magento\\Framework\\App\\Request\\Http))
+#13 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(135): Magento\\PageCache\\Model\\App\\FrontController\\BuiltinPlugin->aroundDispatch(Object(Magento\\Framework\\App\\FrontController\\Interceptor), Object(Closure), Object(Magento\\Framework\\App\\Request\\Http))
+#14 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(153): Magento\\Framework\\App\\FrontController\\Interceptor->Magento\\Framework\\Interception\\{closure}(Object(Magento\\Framework\\App\\Request\\Http))
+#15 /var/www/html/generated/code/Magento/Framework/App/FrontController/Interceptor.php(23): Magento\\Framework\\App\\FrontController\\Interceptor->___callPlugins('dispatch', Array, NULL)
+#16 /var/www/html/vendor/magento/framework/App/Http.php(116): Magento\\Framework\\App\\FrontController\\Interceptor->dispatch(Object(Magento\\Framework\\App\\Request\\Http))
+#17 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(58): Magento\\Framework\\App\\Http->launch()
+#18 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(138): Magento\\Framework\\App\\Http\\Interceptor->___callParent('launch', Array)
+#19 /var/www/html/vendor/magento/module-application-performance-monitor/Plugin/ApplicationPerformanceMonitor.php(38): Magento\\Framework\\App\\Http\\Interceptor->Magento\\Framework\\Interception\\{closure}()
+#20 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(135): Magento\\ApplicationPerformanceMonitor\\Plugin\\ApplicationPerformanceMonitor->aroundLaunch(Object(Magento\\Framework\\App\\Http\\Interceptor), Object(Closure))
+#21 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(153): Magento\\Framework\\App\\Http\\Interceptor->Magento\\Framework\\Interception\\{closure}()
+#22 /var/www/html/generated/code/Magento/Framework/App/Http/Interceptor.php(23): Magento\\Framework\\App\\Http\\Interceptor->___callPlugins('launch', Array, NULL)
+#23 /var/www/html/vendor/magento/framework/App/Bootstrap.php(264): Magento\\Framework\\App\\Http\\Interceptor->launch()
+#24 /var/www/html/pub/index.php(30): Magento\\Framework\\App\\Bootstrap->run(Object(Magento\\Framework\\App\\Http\\Interceptor))
+#25 {main}"} []
+[2026-04-22T08:26:09.938478+00:00] paythor_sanalpospro.ERROR: Paythor HTTP createPayment failed {"order":"000000012","message":"Could not resolve host: dev-api"} []
+[2026-04-22T08:26:09.938950+00:00] paythor_sanalpospro.ERROR: Paythor Create controller failure {"order_id":12,"message":"Paythor gateway error: Could not resolve host: dev-api","trace":"#0 /var/www/html/app/code/Paythor/SanalPosPro/Controller/Payment/Create.php(114): Paythor\\SanalPosPro\\Model\\Api\\PaythorAdapter->createPayment(Object(Magento\\Sales\\Model\\Order\\Interceptor), 'https://magento...')
+#1 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(58): Paythor\\SanalPosPro\\Controller\\Payment\\Create->execute()
+#2 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(138): Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor->___callParent('execute', Array)
+#3 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(153): Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor->Magento\\Framework\\Interception\\{closure}()
+#4 /var/www/html/generated/code/Paythor/SanalPosPro/Controller/Payment/Create/Interceptor.php(23): Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor->___callPlugins('execute', Array, Array)
+#5 /var/www/html/vendor/magento/framework/App/FrontController.php(248): Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor->execute()
+#6 /var/www/html/vendor/magento/framework/App/FrontController.php(212): Magento\\Framework\\App\\FrontController->getActionResponse(Object(Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor), Object(Magento\\Framework\\App\\Request\\Http))
+#7 /var/www/html/vendor/magento/framework/App/FrontController.php(146): Magento\\Framework\\App\\FrontController->processRequest(Object(Magento\\Framework\\App\\Request\\Http), Object(Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor))
+#8 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(58): Magento\\Framework\\App\\FrontController->dispatch(Object(Magento\\Framework\\App\\Request\\Http))
+#9 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(138): Magento\\Framework\\App\\FrontController\\Interceptor->___callParent('dispatch', Array)
+#10 /var/www/html/vendor/magento/module-store/App/FrontController/Plugin/RequestPreprocessor.php(99): Magento\\Framework\\App\\FrontController\\Interceptor->Magento\\Framework\\Interception\\{closure}(Object(Magento\\Framework\\App\\Request\\Http))
+#11 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(135): Magento\\Store\\App\\FrontController\\Plugin\\RequestPreprocessor->aroundDispatch(Object(Magento\\Framework\\App\\FrontController\\Interceptor), Object(Closure), Object(Magento\\Framework\\App\\Request\\Http))
+#12 /var/www/html/vendor/magento/module-page-cache/Model/App/FrontController/BuiltinPlugin.php(76): Magento\\Framework\\App\\FrontController\\Interceptor->Magento\\Framework\\Interception\\{closure}(Object(Magento\\Framework\\App\\Request\\Http))
+#13 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(135): Magento\\PageCache\\Model\\App\\FrontController\\BuiltinPlugin->aroundDispatch(Object(Magento\\Framework\\App\\FrontController\\Interceptor), Object(Closure), Object(Magento\\Framework\\App\\Request\\Http))
+#14 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(153): Magento\\Framework\\App\\FrontController\\Interceptor->Magento\\Framework\\Interception\\{closure}(Object(Magento\\Framework\\App\\Request\\Http))
+#15 /var/www/html/generated/code/Magento/Framework/App/FrontController/Interceptor.php(23): Magento\\Framework\\App\\FrontController\\Interceptor->___callPlugins('dispatch', Array, NULL)
+#16 /var/www/html/vendor/magento/framework/App/Http.php(116): Magento\\Framework\\App\\FrontController\\Interceptor->dispatch(Object(Magento\\Framework\\App\\Request\\Http))
+#17 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(58): Magento\\Framework\\App\\Http->launch()
+#18 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(138): Magento\\Framework\\App\\Http\\Interceptor->___callParent('launch', Array)
+#19 /var/www/html/vendor/magento/module-application-performance-monitor/Plugin/ApplicationPerformanceMonitor.php(38): Magento\\Framework\\App\\Http\\Interceptor->Magento\\Framework\\Interception\\{closure}()
+#20 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(135): Magento\\ApplicationPerformanceMonitor\\Plugin\\ApplicationPerformanceMonitor->aroundLaunch(Object(Magento\\Framework\\App\\Http\\Interceptor), Object(Closure))
+#21 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(153): Magento\\Framework\\App\\Http\\Interceptor->Magento\\Framework\\Interception\\{closure}()
+#22 /var/www/html/generated/code/Magento/Framework/App/Http/Interceptor.php(23): Magento\\Framework\\App\\Http\\Interceptor->___callPlugins('launch', Array, NULL)
+#23 /var/www/html/vendor/magento/framework/App/Bootstrap.php(264): Magento\\Framework\\App\\Http\\Interceptor->launch()
+#24 /var/www/html/pub/index.php(30): Magento\\Framework\\App\\Bootstrap->run(Object(Magento\\Framework\\App\\Http\\Interceptor))
+#25 {main}"} []
+[2026-04-22T08:41:04.186840+00:00] paythor_sanalpospro.ERROR: Paythor returned non-2xx response {"order":"000000013","status":404,"response":"{
+    \"message\": \"URI not found\",
+    \"status\": \"error\",
+    \"meta\": {
+        \"timestamp\": \"2026-04-22 08:41:02\",
+        \"request_id\": \"19db45993d2-438\",
+        \"code\": 1,
+        \"source\": \"G\"
+    }
+}Alert Object
+(
+    [level] => 3
+    [title] => Curl Err:  No:0 Status:500
+    [message] => 
+    [subject] => ApiLog Save Error
+    [notifier_source] => Proxy UserAPI A1
+    [called_by] => /var/www/html/p.php::run @line 10
+    [product_name] => PayThor
+    [id_server] => P1L1-UAP-PRX-A1
+    [id_apilog] => 
+    [enviroment] => development
+    [route] => /payments
+    [request] => Request Object
+        (
+            [path] => /payments
+            [method] => POST
+            [post_data_raw] => 
+            [post_data] => 
+            [headers] => Array
+                (
+                    [Host] => dev-api.paythor.com
+                    [connection] => Keep-Alive
+                    [content-type] => application/json
+                    [x-paythor-signature] => 363be0d73999872b4857177a5da62d49546bd5c17e34d1043792b72f6975e0e0
+                    [authorization] => Bearer test_public_key_123
+                    [cf-ray] => 9f0353bf39e4b64a-IST
+                    [accept] => application/json
+                    [cdn-loop] => cloudflare; loops=1
+                    [CF-Connecting-IP] => 188.119.23.22
+                    [CF-IPCountry] => TR
+                    [CF-Visitor] => {\"scheme\":\"https\"}
+                    [X-Forwarded-Proto] => https
+                    [Content-Length] => 340
+                    [x-forwarded-for] => 188.119.23.22
+                    [accept-encoding] => gzip, br
+                )
+
+            [ip] => 172.69.199.164
+            [uuid] => 19db45993d2-438
+            [app_ver] => 1
+            [app_id] => UIUP1A
+            [valid] => 1
+            [time] => 1776847262.672
+            [validation_error_code] => 404
+            [validation_error_message] => Not Found!
+        )
+
+    [date_create] => 2026-04-22 08:41:02
+    [data] => Array
+        (
+            [backtrace] => Array
+                (
+                    [0] => Array
+                        (
+                            [file] => /var/www/lib/class/ApiLog.php
+                            [line] => 130
+                            [function] => __construct
+                            [class] => Alert
+                            [type] => ->
+                        )
+
+                    [1] => Array
+                        (
+                            [file] => /var/www/lib/class/EticProxy.php
+                            [line] => 150
+                            [function] => save
+                            [class] => Log\\ApiLog
+                            [type] => ->
+                        )
+
+                    [2] => Array
+                        (
+                            [file] => /var/www/lib/class/EticProxy.php
+                            [line] => 157
+                            [function] => out
+                            [class] => EticProxy
+                            [type] => ->
+                        )
+
+                    [3] => Array
+                        (
+                            [file] => /var/www/lib/class/EticProxy.php
+                            [line] => 62
+                            [function] => validate
+                            [class] => EticProxy
+                            [type] => ->
+                        )
+
+                    [4] => Array
+                        (
+                            [file] => /var/www/lib/class/App.php
+                            [line] => 16
+                            [function] => run
+                            [class] => EticProxy
+                            [type] => ->
+                        )
+
+                    [5] => Array
+                        (
+                            [file] => /var/www/html/p.php
+                            [line] => 10
+                            [function] => run
+                            [class] => App
+                            [type] => ::
+                        )
+
+                )
+
+            [response] => 
+            [request] => {\"id\":\"19db45993d2-438\",\"id_user\":null,\"id_token\":null,\"obj_name\":\"\",\"obj_id\":null,\"id_server\":\"P1L1-UAP-PRX-A1\",\"id_api_server\":\"\",\"client_request\":{\"method\":\"POST\",\"path\":\"\\/payments\",\"time\":1776847262,\"body\":\"\",\"headers\":{\"Host\":\"dev-api.paythor.com\",\"connection\":\"Keep-Alive\",\"content-type\":\"application\\/json\",\"x-paythor-signature\":\"363be0d73999872b4857177a5da62d49546bd5c17e34d1043792b72f6975e0e0\",\"authorization\":\"Bearer test_public_key_123\",\"cf-ray\":\"9f0353bf39e4b64a-IST\",\"accept\":\"application\\/json\",\"cdn-loop\":\"cloudflare; loops=1\",\"CF-Connecting-IP\":\"188.119.23.22\",\"CF-IPCountry\":\"TR\",\"CF-Visitor\":\"{\\\"scheme\\\":\\\"https\\\"}\",\"X-Forwarded-Proto\":\"https\",\"Content-Length\":\"340\",\"x-forwarded-for\":\"188.119.23.22\",\"accept-encoding\":\"gzip, br\"}},\"api_request\":null,\"api_response\":null,\"client_response\":{\"status\":404,\"body\":{\"message\":\"URI not found\",\"status\":\"error\",\"meta\":{\"timestamp\":\"2026-04-22 08:41:02\",\"request_id\":\"19db45993d2-438\",\"code\":1,\"source\":\"G\"}},\"headers\":[\"Server: PayThor Proxy UserAPI A1\",\"X-Powered-By: EticSoft\",\"Content-type: application\\/json; charset=utf-8\"],\"time\":1776847262},\"date_create\":\"2026-04-22 08:41:02\",\"route\":\"\\/payments\",\"http_code\":404,\"ip\":\"172.69.199.164\",\"timeline\":{\"client_req_start\":1776847262.674905,\"client_pre_cost\":0,\"client_post_cost\":0.00563502311706543,\"proxy_req_start\":0,\"proxy_req_cost\":0,\"proxy_req_end\":0,\"client_res_end\":1776847262.680427}}
+        )
+
+)
+"} []
+[2026-04-22T08:41:04.187171+00:00] paythor_sanalpospro.ERROR: Paythor Create controller failure {"order_id":13,"message":"Paythor gateway error (HTTP 404).","trace":"#0 /var/www/html/app/code/Paythor/SanalPosPro/Controller/Payment/Create.php(114): Paythor\\SanalPosPro\\Model\\Api\\PaythorAdapter->createPayment(Object(Magento\\Sales\\Model\\Order\\Interceptor), 'https://magento...')
+#1 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(58): Paythor\\SanalPosPro\\Controller\\Payment\\Create->execute()
+#2 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(138): Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor->___callParent('execute', Array)
+#3 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(153): Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor->Magento\\Framework\\Interception\\{closure}()
+#4 /var/www/html/generated/code/Paythor/SanalPosPro/Controller/Payment/Create/Interceptor.php(23): Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor->___callPlugins('execute', Array, Array)
+#5 /var/www/html/vendor/magento/framework/App/FrontController.php(248): Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor->execute()
+#6 /var/www/html/vendor/magento/framework/App/FrontController.php(212): Magento\\Framework\\App\\FrontController->getActionResponse(Object(Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor), Object(Magento\\Framework\\App\\Request\\Http))
+#7 /var/www/html/vendor/magento/framework/App/FrontController.php(146): Magento\\Framework\\App\\FrontController->processRequest(Object(Magento\\Framework\\App\\Request\\Http), Object(Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor))
+#8 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(58): Magento\\Framework\\App\\FrontController->dispatch(Object(Magento\\Framework\\App\\Request\\Http))
+#9 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(138): Magento\\Framework\\App\\FrontController\\Interceptor->___callParent('dispatch', Array)
+#10 /var/www/html/vendor/magento/module-store/App/FrontController/Plugin/RequestPreprocessor.php(99): Magento\\Framework\\App\\FrontController\\Interceptor->Magento\\Framework\\Interception\\{closure}(Object(Magento\\Framework\\App\\Request\\Http))
+#11 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(135): Magento\\Store\\App\\FrontController\\Plugin\\RequestPreprocessor->aroundDispatch(Object(Magento\\Framework\\App\\FrontController\\Interceptor), Object(Closure), Object(Magento\\Framework\\App\\Request\\Http))
+#12 /var/www/html/vendor/magento/module-page-cache/Model/App/FrontController/BuiltinPlugin.php(76): Magento\\Framework\\App\\FrontController\\Interceptor->Magento\\Framework\\Interception\\{closure}(Object(Magento\\Framework\\App\\Request\\Http))
+#13 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(135): Magento\\PageCache\\Model\\App\\FrontController\\BuiltinPlugin->aroundDispatch(Object(Magento\\Framework\\App\\FrontController\\Interceptor), Object(Closure), Object(Magento\\Framework\\App\\Request\\Http))
+#14 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(153): Magento\\Framework\\App\\FrontController\\Interceptor->Magento\\Framework\\Interception\\{closure}(Object(Magento\\Framework\\App\\Request\\Http))
+#15 /var/www/html/generated/code/Magento/Framework/App/FrontController/Interceptor.php(23): Magento\\Framework\\App\\FrontController\\Interceptor->___callPlugins('dispatch', Array, NULL)
+#16 /var/www/html/vendor/magento/framework/App/Http.php(116): Magento\\Framework\\App\\FrontController\\Interceptor->dispatch(Object(Magento\\Framework\\App\\Request\\Http))
+#17 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(58): Magento\\Framework\\App\\Http->launch()
+#18 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(138): Magento\\Framework\\App\\Http\\Interceptor->___callParent('launch', Array)
+#19 /var/www/html/vendor/magento/module-application-performance-monitor/Plugin/ApplicationPerformanceMonitor.php(38): Magento\\Framework\\App\\Http\\Interceptor->Magento\\Framework\\Interception\\{closure}()
+#20 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(135): Magento\\ApplicationPerformanceMonitor\\Plugin\\ApplicationPerformanceMonitor->aroundLaunch(Object(Magento\\Framework\\App\\Http\\Interceptor), Object(Closure))
+#21 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(153): Magento\\Framework\\App\\Http\\Interceptor->Magento\\Framework\\Interception\\{closure}()
+#22 /var/www/html/generated/code/Magento/Framework/App/Http/Interceptor.php(23): Magento\\Framework\\App\\Http\\Interceptor->___callPlugins('launch', Array, NULL)
+#23 /var/www/html/vendor/magento/framework/App/Bootstrap.php(264): Magento\\Framework\\App\\Http\\Interceptor->launch()
+#24 /var/www/html/pub/index.php(30): Magento\\Framework\\App\\Bootstrap->run(Object(Magento\\Framework\\App\\Http\\Interceptor))
+#25 {main}"} []
+[2026-04-22T11:04:34.563838+00:00] paythor_sanalpospro.ERROR: Paythor returned non-success response {"order":"000000014","status":0,"response":{"error":"JSON decode error: Syntax error","response":"{
+    \"message\": \"Public Key is not valid\",
+    \"status\": \"error\",
+    \"meta\": {
+        \"timestamp\": \"2026-04-22 11:04:32\",
+        \"request_id\": \"19db4dcf4c5-91e\",
+        \"code\": 1,
+        \"source\": \"G\"
+    }
+}Alert Object
+(
+    [level] => 3
+    [title] => Curl Err:  No:0 Status:500
+    [message] => 
+    [subject] => ApiLog Save Error
+    [notifier_source] => Proxy UserAPI A1
+    [called_by] => /var/www/html/p.php::run @line 10
+    [product_name] => PayThor
+    [id_server] => P1L1-UAP-PRX-A1
+    [id_apilog] => 
+    [enviroment] => development
+    [route] => /payment/create
+    [request] => Request Object
+        (
+            [path] => /payment/create
+            [method] => POST
+            [post_data_raw] => {\"payment\":{\"amount\":105,\"currency\":\"USD\",\"buyerFee\":1,\"method\":\"creditcard\",\"merchant_reference\":\"000000014\",\"return_url\":\"https:\\/\\/magento.test\\/paythor\\/payment\\/callback\\/\"},\"payer\":{\"first_name\":\"batuhan\",\"last_name\":\"mutlu\",\"email\":\"batu.mutlu321@gmail.com\",\"phone\":\"05050506029\",\"address\":{\"line_1\":\"3827 sokak no 3\",\"city\":\"kultur\",\"state\":\"antalya\",\"postal_code\":\"45400\",\"country\":\"TR\",\"line_2\":\"3827 sokak no 3\"},\"ip\":\"172.18.0.1\"},\"order\":{\"cart\":[{\"id\":\"Test Urunu\",\"name\":\"Test Urunu\",\"type\":\"product\",\"price\":\"100.00\",\"quantity\":1}],\"shipping\":{\"firstName\":\"batuhan\",\"lastName\":\"mutlu\",\"phone\":\"05050506029\",\"email\":\"batu.mutlu321@gmail.com\",\"address\":{\"line_1\":\"3827 sokak no 3\",\"city\":\"kultur\",\"state\":\"antalya\",\"postal_code\":\"45400\",\"country\":\"TR\",\"line_2\":\"3827 sokak no 3\"}},\"invoice\":{\"id\":\"000000014\",\"firstName\":\"batuhan\",\"lastName\":\"mutlu\",\"price\":\"105.00\",\"quantity\":1}}}
+            [post_data] => stdClass Object
+                (
+                    [payment] => stdClass Object
+                        (
+                            [amount] => 105
+                            [currency] => USD
+                            [buyerFee] => 1
+                            [method] => creditcard
+                            [merchant_reference] => 000000014
+                            [return_url] => https://magento.test/paythor/payment/callback/
+                        )
+
+                    [payer] => stdClass Object
+                        (
+                            [first_name] => batuhan
+                            [last_name] => mutlu
+                            [email] => batu.mutlu321@gmail.com
+                            [phone] => 05050506029
+                            [address] => stdClass Object
+                                (
+                                    [line_1] => 3827 sokak no 3
+                                    [city] => kultur
+                                    [state] => antalya
+                                    [postal_code] => 45400
+                                    [country] => TR
+                                    [line_2] => 3827 sokak no 3
+                                )
+
+                            [ip] => 172.18.0.1
+                        )
+
+                    [order] => stdClass Object
+                        (
+                            [cart] => Array
+                                (
+                                    [0] => stdClass Object
+                                        (
+                                            [id] => Test Urunu
+                                            [name] => Test Urunu
+                                            [type] => product
+                                            [price] => 100.00
+                                            [quantity] => 1
+                                        )
+
+                                )
+
+                            [shipping] => stdClass Object
+                                (
+                                    [firstName] => batuhan
+                                    [lastName] => mutlu
+                                    [phone] => 05050506029
+                                    [email] => batu.mutlu321@gmail.com
+                                    [address] => stdClass Object
+                                        (
+                                            [line_1] => 3827 sokak no 3
+                                            [city] => kultur
+                                            [state] => antalya
+                                            [postal_code] => 45400
+                                            [country] => TR
+                                            [line_2] => 3827 sokak no 3
+                                        )
+
+                                )
+
+                            [invoice] => stdClass Object
+                                (
+                                    [id] => 000000014
+                                    [firstName] => batuhan
+                                    [lastName] => mutlu
+                                    [price] => 105.00
+                                    [quantity] => 1
+                                )
+
+                        )
+
+                )
+
+            [headers] => Array
+                (
+                    [x-forwarded-for] => 188.119.23.22
+                    [etc-app-id] => 1
+                    [content-type] => application/json
+                    [authorization] => ApiKeys test_public_key_123:8a122dbed64e91da47f1c33b489c34e4666b6cdcb0c37a6257d68f18506bbc39
+                    [x-nonce] => 1767012
+                    [cf-ray] => 9f0425f40c80b67c-IST
+                    [x-timestamp] => 1776855874.1805
+                    [host] => dev-api.paythor.com
+                    [accept] => */*
+                    [accept-encoding] => gzip, br
+                    [etc-program-id] => 1
+                    [cdn-loop] => cloudflare; loops=1
+                    [cf-connecting-ip] => 188.119.23.22
+                    [cf-ipcountry] => TR
+                    [cf-visitor] => {\"scheme\":\"https\"}
+                    [x-forwarded-proto] => https
+                    [connection] => Keep-Alive
+                    [content-length] => 896
+                )
+
+            [ip] => 172.69.199.164
+            [uuid] => 19db4dcf4c5-91e
+            [app_ver] => 1
+            [app_id] => UIUP1A
+            [valid] => 1
+            [time] => 1776855872.7073
+            [validation_error_code] => 404
+            [validation_error_message] => Not Found!
+        )
+
+    [date_create] => 2026-04-22 11:04:32
+    [data] => Array
+        (
+            [backtrace] => Array
+                (
+                    [0] => Array
+                        (
+                            [file] => /var/www/lib/class/ApiLog.php
+                            [line] => 130
+                            [function] => __construct
+                            [class] => Alert
+                            [type] => ->
+                        )
+
+                    [1] => Array
+                        (
+                            [file] => /var/www/lib/class/EticProxy.php
+                            [line] => 150
+                            [function] => save
+                            [class] => Log\\ApiLog
+                            [type] => ->
+                        )
+
+                    [2] => Array
+                        (
+                            [file] => /var/www/lib/class/EticProxy.php
+                            [line] => 233
+                            [function] => out
+                            [class] => EticProxy
+                            [type] => ->
+                        )
+
+                    [3] => Array
+                        (
+                            [file] => /var/www/lib/class/EticProxy.php
+                            [line] => 219
+                            [function] => checkAuthByApiKeys
+                            [class] => EticProxy
+                            [type] => ->
+                        )
+
+                    [4] => Array
+                        (
+                            [file] => /var/www/lib/class/EticProxy.php
+                            [line] => 188
+                            [function] => checkAuth
+                            [class] => EticProxy
+                            [type] => ->
+                        )
+
+                    [5] => Array
+                        (
+                            [file] => /var/www/lib/class/EticProxy.php
+                            [line] => 62
+                            [function] => validate
+                            [class] => EticProxy
+                            [type] => ->
+                        )
+
+                    [6] => Array
+                        (
+                            [file] => /var/www/lib/class/App.php
+                            [line] => 16
+                            [function] => run
+                            [class] => EticProxy
+                            [type] => ->
+                        )
+
+                    [7] => Array
+                        (
+                            [file] => /var/www/html/p.php
+                            [line] => 10
+                            [function] => run
+                            [class] => App
+                            [type] => ::
+                        )
+
+                )
+
+            [response] => 
+            [request] => {\"id\":\"19db4dcf4c5-91e\",\"id_user\":null,\"id_token\":null,\"obj_name\":\"Transaction\",\"obj_id\":null,\"id_server\":\"P1L1-UAP-PRX-A1\",\"id_api_server\":\"\",\"client_request\":{\"method\":\"POST\",\"path\":\"\\/payment\\/create\",\"time\":1776855872,\"body\":\"\",\"headers\":{\"x-forwarded-for\":\"188.119.23.22\",\"ETC-APP-ID\":\"1\",\"Content-Type\":\"application\\/json\",\"Authorization\":\"ApiKeys test_public_key_123:8a122dbed64e91da47f1c33b489c34e4666b6cdcb0c37a6257d68f18506bbc39\",\"X-Nonce\":\"1767012\",\"cf-ray\":\"9f0425f40c80b67c-IST\",\"X-Timestamp\":\"1776855874.1805\",\"Host\":\"dev-api.paythor.com\",\"Accept\":\"*\\/*\",\"accept-encoding\":\"gzip, br\",\"ETC-PROGRAM-ID\":\"1\",\"cdn-loop\":\"cloudflare; loops=1\",\"CF-Connecting-IP\":\"188.119.23.22\",\"CF-IPCountry\":\"TR\",\"CF-Visitor\":\"{\\\"scheme\\\":\\\"https\\\"}\",\"X-Forwarded-Proto\":\"https\",\"connection\":\"Keep-Alive\",\"Content-Length\":\"896\"}},\"api_request\":null,\"api_response\":null,\"client_response\":{\"status\":401,\"body\":{\"message\":\"Public Key is not valid\",\"status\":\"error\",\"meta\":{\"timestamp\":\"2026-04-22 11:04:32\",\"request_id\":\"19db4dcf4c5-91e\",\"code\":1,\"source\":\"G\"}},\"headers\":[\"Server: PayThor Proxy UserAPI A1\",\"X-Powered-By: EticSoft\",\"Content-type: application\\/json; charset=utf-8\"],\"time\":1776855872},\"date_create\":\"2026-04-22 11:04:32\",\"route\":\"\\/payment\\/create\",\"http_code\":401,\"ip\":\"172.69.199.164\",\"timeline\":{\"client_req_start\":1776855872.709093,\"client_pre_cost\":0,\"client_post_cost\":0.00786280632019043,\"proxy_req_start\":0,\"proxy_req_cost\":0,\"proxy_req_end\":0,\"client_res_end\":1776855872.716834}}
+        )
+
+)
+","status":401}} []
+[2026-04-22T11:04:34.564544+00:00] paythor_sanalpospro.ERROR: Paythor Create controller failure {"order_id":14,"message":"Paythor gateway error: Paythor gateway error.","trace":"#0 /var/www/html/app/code/Paythor/SanalPosPro/Controller/Payment/Create.php(114): Paythor\\SanalPosPro\\Model\\Api\\PaythorAdapter->createPayment(Object(Magento\\Sales\\Model\\Order\\Interceptor), 'https://magento...')
+#1 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(58): Paythor\\SanalPosPro\\Controller\\Payment\\Create->execute()
+#2 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(138): Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor->___callParent('execute', Array)
+#3 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(153): Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor->Magento\\Framework\\Interception\\{closure}()
+#4 /var/www/html/generated/code/Paythor/SanalPosPro/Controller/Payment/Create/Interceptor.php(23): Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor->___callPlugins('execute', Array, Array)
+#5 /var/www/html/vendor/magento/framework/App/FrontController.php(248): Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor->execute()
+#6 /var/www/html/vendor/magento/framework/App/FrontController.php(212): Magento\\Framework\\App\\FrontController->getActionResponse(Object(Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor), Object(Magento\\Framework\\App\\Request\\Http))
+#7 /var/www/html/vendor/magento/framework/App/FrontController.php(146): Magento\\Framework\\App\\FrontController->processRequest(Object(Magento\\Framework\\App\\Request\\Http), Object(Paythor\\SanalPosPro\\Controller\\Payment\\Create\\Interceptor))
+#8 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(58): Magento\\Framework\\App\\FrontController->dispatch(Object(Magento\\Framework\\App\\Request\\Http))
+#9 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(138): Magento\\Framework\\App\\FrontController\\Interceptor->___callParent('dispatch', Array)
+#10 /var/www/html/vendor/magento/module-store/App/FrontController/Plugin/RequestPreprocessor.php(99): Magento\\Framework\\App\\FrontController\\Interceptor->Magento\\Framework\\Interception\\{closure}(Object(Magento\\Framework\\App\\Request\\Http))
+#11 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(135): Magento\\Store\\App\\FrontController\\Plugin\\RequestPreprocessor->aroundDispatch(Object(Magento\\Framework\\App\\FrontController\\Interceptor), Object(Closure), Object(Magento\\Framework\\App\\Request\\Http))
+#12 /var/www/html/vendor/magento/module-page-cache/Model/App/FrontController/BuiltinPlugin.php(76): Magento\\Framework\\App\\FrontController\\Interceptor->Magento\\Framework\\Interception\\{closure}(Object(Magento\\Framework\\App\\Request\\Http))
+#13 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(135): Magento\\PageCache\\Model\\App\\FrontController\\BuiltinPlugin->aroundDispatch(Object(Magento\\Framework\\App\\FrontController\\Interceptor), Object(Closure), Object(Magento\\Framework\\App\\Request\\Http))
+#14 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(153): Magento\\Framework\\App\\FrontController\\Interceptor->Magento\\Framework\\Interception\\{closure}(Object(Magento\\Framework\\App\\Request\\Http))
+#15 /var/www/html/generated/code/Magento/Framework/App/FrontController/Interceptor.php(23): Magento\\Framework\\App\\FrontController\\Interceptor->___callPlugins('dispatch', Array, NULL)
+#16 /var/www/html/vendor/magento/framework/App/Http.php(116): Magento\\Framework\\App\\FrontController\\Interceptor->dispatch(Object(Magento\\Framework\\App\\Request\\Http))
+#17 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(58): Magento\\Framework\\App\\Http->launch()
+#18 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(138): Magento\\Framework\\App\\Http\\Interceptor->___callParent('launch', Array)
+#19 /var/www/html/vendor/magento/module-application-performance-monitor/Plugin/ApplicationPerformanceMonitor.php(38): Magento\\Framework\\App\\Http\\Interceptor->Magento\\Framework\\Interception\\{closure}()
+#20 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(135): Magento\\ApplicationPerformanceMonitor\\Plugin\\ApplicationPerformanceMonitor->aroundLaunch(Object(Magento\\Framework\\App\\Http\\Interceptor), Object(Closure))
+#21 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(153): Magento\\Framework\\App\\Http\\Interceptor->Magento\\Framework\\Interception\\{closure}()
+#22 /var/www/html/generated/code/Magento/Framework/App/Http/Interceptor.php(23): Magento\\Framework\\App\\Http\\Interceptor->___callPlugins('launch', Array, NULL)
+#23 /var/www/html/vendor/magento/framework/App/Bootstrap.php(264): Magento\\Framework\\App\\Http\\Interceptor->launch()
+#24 /var/www/html/pub/index.php(30): Magento\\Framework\\App\\Bootstrap->run(Object(Magento\\Framework\\App\\Http\\Interceptor))
+#25 {main}"} []
+[2026-04-24T13:02:28.648305+00:00] paythor_sanalpospro.INFO: Paythor initiateLogin success {"user_level":"admin","id_merchant":2465541} []
+[2026-04-24T13:03:03.363154+00:00] paythor_sanalpospro.INFO: Paythor discovered Magento app ID {"app_id":105} []
+[2026-04-27T06:49:36.928270+00:00] paythor_sanalpospro.INFO: Paythor createPayment request {"order":"000000015","amount":105.0,"currency":"USD"} []
+[2026-04-27T06:49:37.369030+00:00] paythor_sanalpospro.INFO: Paythor createPayment response {"order":"000000015","response":{"status":"success","message":"Transaction created","meta":{"timestamp":"2026-04-27 06:49:36","request_id":"19dcdb35a84-159c","code":1},"data":{"id":411432,"amount":"105.00","currency":"USD","status":"active","merchant_reference":"000000015","buyer_fee":0,"gateway_fee":"0.00","created_at":"2026-04-27T06:49:36.000000Z","date_due":"2026-04-30 06:49:36","payment_token":"b3JXUkVJaUhiUHMvQzRhVEtNdDhzdz09","payment_link":"https://pay.paythor.com/payment/b3JXUkVJaUhiUHMvQzRhVEtNdDhzdz09"},"status_code":200}} []

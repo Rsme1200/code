@@ -8,7 +8,7 @@ return [
     ],
     'cache' => [
         'graphql' => [
-            'id_salt' => 'bbOS1Wm2whxeFXjIb2Pth4zOzSiiPTxv'
+            'id_salt' => 'O83f08VJatOP1xX5CnFW3InMJzgr0NsL'
         ],
         'frontend' => [
             'default' => [
@@ -54,7 +54,7 @@ return [
         'consumers_wait_for_messages' => 1
     ],
     'crypt' => [
-        'key' => 'base64UAxExnWm5mX6H8icEfG5AuSsm/rHziETE+y72a0K+2U='
+        'key' => 'base64jaKCFS+D36WiBpZ7LbvsnAlO4EhzxxbMbUN/pqIXsNU='
     ],
     'db' => [
         'table_prefix' => '',
@@ -80,7 +80,7 @@ return [
         ]
     ],
     'x-frame-options' => 'SAMEORIGIN',
-    'MAGE_MODE' => 'developer',
+    'MAGE_MODE' => 'default',
     'session' => [
         'save' => 'redis',
         'redis' => [
@@ -135,6 +135,6 @@ return [
         'magento.test'
     ],
     'install' => [
-        'date' => 'Mon, 20 Apr 2026 13:58:11 +0000'
+        'date' => 'Wed, 22 Apr 2026 09:01:29 +0000'
     ]
 ];
