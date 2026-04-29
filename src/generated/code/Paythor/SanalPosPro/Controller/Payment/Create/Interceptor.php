@@ -8,10 +8,10 @@ class Interceptor extends \Paythor\SanalPosPro\Controller\Payment\Create impleme
 {
     use \Magento\Framework\Interception\Interceptor;
 
-    public function __construct(\Magento\Framework\Controller\Result\JsonFactory $jsonFactory, \Magento\Framework\App\RequestInterface $request, \Magento\Framework\Data\Form\FormKey\Validator $formKeyValidator, \Magento\Checkout\Model\Session $checkoutSession, \Magento\Quote\Api\CartRepositoryInterface $cartRepository, \Magento\Quote\Api\CartManagementInterface $cartManagement, \Magento\Sales\Api\OrderRepositoryInterface $orderRepository, \Magento\Sales\Api\OrderManagementInterface $orderManagement, \Paythor\SanalPosPro\Model\Api\PaythorAdapter $paythorAdapter, \Paythor\SanalPosPro\Model\Config\PaymentConfig $paymentConfig, \Magento\Framework\UrlInterface $urlBuilder, \Psr\Log\LoggerInterface $logger, \Magento\Quote\Model\QuoteIdMaskFactory $quoteIdMaskFactory)
+    public function __construct(\Magento\Framework\Controller\Result\JsonFactory $jsonFactory, \Magento\Framework\App\RequestInterface $request, \Magento\Framework\Data\Form\FormKey\Validator $formKeyValidator, \Magento\Checkout\Model\Session $checkoutSession, \Magento\Quote\Api\CartRepositoryInterface $cartRepository, \Paythor\SanalPosPro\Model\Api\PaythorAdapter $paythorAdapter, \Paythor\SanalPosPro\Model\Config\PaymentConfig $paymentConfig, \Magento\Framework\UrlInterface $urlBuilder, \Psr\Log\LoggerInterface $logger, \Magento\Quote\Model\QuoteIdMaskFactory $quoteIdMaskFactory)
     {
         $this->___init();
-        parent::__construct($jsonFactory, $request, $formKeyValidator, $checkoutSession, $cartRepository, $cartManagement, $orderRepository, $orderManagement, $paythorAdapter, $paymentConfig, $urlBuilder, $logger, $quoteIdMaskFactory);
+        parent::__construct($jsonFactory, $request, $formKeyValidator, $checkoutSession, $cartRepository, $paythorAdapter, $paymentConfig, $urlBuilder, $logger, $quoteIdMaskFactory);
     }
 
     /**
