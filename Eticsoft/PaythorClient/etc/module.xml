@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * File: app/code/Eticsoft/PaythorClient/etc/module.xml
+ *
+ * Declares the Eticsoft_PaythorClient module to Magento.
+ * This is a library/SDK module providing the Paythor API client.
+ * Paythor_SanalPosPro depends on this module via sequence.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Eticsoft_PaythorClient" setup_version="1.0.0"/>
+</config>
