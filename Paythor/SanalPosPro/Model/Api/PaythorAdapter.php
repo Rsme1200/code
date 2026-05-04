@@ -11,6 +11,7 @@ use Eticsoft\PaythorClient\Models\Payment\Invoice;
 use Eticsoft\PaythorClient\Models\Payment\Order as PaythorOrder;
 use Eticsoft\PaythorClient\Models\Payment\Payer;
 use Eticsoft\PaythorClient\Models\Payment\Shipping;
+use Magento\Framework\HTTP\PhpEnvironment\RemoteAddress;
 use Magento\Quote\Api\Data\CartInterface;
 use Magento\Sales\Api\Data\OrderInterface;
 use Paythor\SanalPosPro\Model\Config\PaymentConfig;
@@ -20,7 +21,8 @@ class PaythorAdapter
 {
     public function __construct(
         private readonly PaymentConfig $config,
-        private readonly LoggerInterface $logger
+        private readonly LoggerInterface $logger,
+        private readonly RemoteAddress $remoteAddress
     ) {
     }
 
@@ -143,7 +145,7 @@ class PaythorAdapter
         $payer->setEmail((string)$order->getCustomerEmail());
         $payer->setPhone($billing ? (string)$billing->getTelephone() : '');
         $payer->setAddress($payerAddress);
-        $payer->setIp((string)($order->getRemoteIp() ?: $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1'));
+        $payer->setIp((string)($order->getRemoteIp() ?: $this->remoteAddress->getRemoteAddress() ?: '127.0.0.1'));
 
         // --- Shipping ---
         $shipping = new Shipping();
@@ -354,7 +356,7 @@ class PaythorAdapter
         $payer->setEmail($customerEmail);
         $payer->setPhone($billing ? (string)$billing->getTelephone() : '');
         $payer->setAddress($payerAddress);
-        $payer->setIp($remoteIp ?: ($_SERVER['REMOTE_ADDR'] ?? '127.0.0.1'));
+        $payer->setIp($remoteIp ?: $this->remoteAddress->getRemoteAddress() ?: '127.0.0.1');
 
         // --- Shipping ---
         $shipping = new Shipping();

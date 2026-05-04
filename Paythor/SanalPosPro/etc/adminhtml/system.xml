@@ -38,7 +38,23 @@
                     <config_path>payment/paythor_sanalpospro/title</config_path>
                 </field>
 
-                <field id="app_id" translate="label comment" type="text" sortOrder="22"
+                <field id="public_key" translate="label comment" type="obscure" sortOrder="21"
+                       showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Public Key</label>
+                    <comment>Paythor API public key. Populated automatically on account connection.</comment>
+                    <config_path>payment/paythor_sanalpospro/public_key</config_path>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                </field>
+
+                <field id="private_key" translate="label comment" type="obscure" sortOrder="22"
+                       showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Private Key</label>
+                    <comment>Paythor API private key. Populated automatically on account connection.</comment>
+                    <config_path>payment/paythor_sanalpospro/private_key</config_path>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                </field>
+
+                <field id="app_id" translate="label comment" type="text" sortOrder="23"
                        showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Magento App ID</label>
                     <comment><![CDATA[Auto-configured as <strong>105</strong> (Magento SanalPOS PRO). Confirmed automatically during account connection — no manual entry needed.]]></comment>

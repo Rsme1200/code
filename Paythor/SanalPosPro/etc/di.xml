@@ -83,16 +83,13 @@
         </arguments>
     </virtualType>
 
-    <type name="Paythor\SanalPosPro\Model\PaymentMethod">
+    <!-- Inject the virtual type into our Gateway Config wrapper -->
+    <type name="Paythor\SanalPosPro\Gateway\Config\Config">
         <arguments>
-            <!--
-                NOTE: do NOT remap "logger" here - PaymentMethod's $logger
-                argument is the strongly-typed Magento\Payment\Model\Method\Logger
-                required by AbstractMethod. The PSR channel goes into $psrLogger.
-            -->
-            <argument name="psrLogger" xsi:type="object">PaythorSanalPosProLogger</argument>
+            <argument name="config" xsi:type="object">PaythorSanalPosProGatewayConfig</argument>
         </arguments>
     </type>
+
 
     <type name="Paythor\SanalPosPro\Console\Command\CaptureInitiatedPayments">
         <arguments>
@@ -108,5 +105,117 @@
             </argument>
         </arguments>
     </type>
+
+    <!-- ============================================================ -->
+    <!-- Gateway API: Command Pool                                     -->
+    <!-- ============================================================ -->
+
+    <!-- Inject dedicated logger into the Gateway HTTP client -->
+    <type name="Paythor\SanalPosPro\Gateway\Http\Client\PaythorClient">
+        <arguments>
+            <argument name="logger" xsi:type="object">PaythorSanalPosProLogger</argument>
+        </arguments>
+    </type>
+
+    <!-- Inject dedicated logger into the response handler -->
+    <type name="Paythor\SanalPosPro\Gateway\Response\CreatePaymentHandler">
+        <arguments>
+            <argument name="logger" xsi:type="object">PaythorSanalPosProLogger</argument>
+        </arguments>
+    </type>
+
+    <!-- Inject dedicated logger into the response validator -->
+    <type name="Paythor\SanalPosPro\Gateway\Validator\ResponseValidator">
+        <arguments>
+            <argument name="logger" xsi:type="object">PaythorSanalPosProLogger</argument>
+        </arguments>
+    </type>
+
+    <!--
+        create_payment command:
+          Builder     → CreatePaymentBuilder      (extracts quote data into flat array)
+          Transfer    → TransferFactory            (wraps array in Transfer object)
+          Client      → Gateway\Http\Client\PaythorClient  (calls Eticsoft SDK)
+          Handler     → CreatePaymentHandler       (stores iframe_html + tx_id on payment)
+          Validator   → ResponseValidator          (rejects error-status / empty-iframe responses)
+    -->
+    <virtualType name="PaythorSanalPosProCreatePaymentCommand" type="Magento\Payment\Gateway\Command\GatewayCommand">
+        <arguments>
+            <argument name="requestBuilder" xsi:type="object">Paythor\SanalPosPro\Gateway\Request\CreatePaymentBuilder</argument>
+            <argument name="transferFactory" xsi:type="object">Paythor\SanalPosPro\Gateway\Http\TransferFactory</argument>
+            <argument name="client"          xsi:type="object">Paythor\SanalPosPro\Gateway\Http\Client\PaythorClient</argument>
+            <argument name="handler"         xsi:type="object">Paythor\SanalPosPro\Gateway\Response\CreatePaymentHandler</argument>
+            <argument name="validator"       xsi:type="object">Paythor\SanalPosPro\Gateway\Validator\ResponseValidator</argument>
+            <argument name="logger"          xsi:type="object">PaythorSanalPosProLogger</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Authorize builder composite (order-based flow; add more builders here as migrated) -->
+    <virtualType name="PaythorSanalPosProAuthorizeBuilderComposite" type="Magento\Payment\Gateway\Request\BuilderComposite">
+        <arguments>
+            <argument name="builders" xsi:type="array">
+                <item name="authorize" xsi:type="string">Paythor\SanalPosPro\Gateway\Request\AuthorizeRequest</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Authorize command (order-based; shares client/handler/validator with create_payment) -->
+    <virtualType name="PaythorSanalPosProAuthorizeCommand" type="Magento\Payment\Gateway\Command\GatewayCommand">
+        <arguments>
+            <argument name="requestBuilder" xsi:type="object">PaythorSanalPosProAuthorizeBuilderComposite</argument>
+            <argument name="transferFactory" xsi:type="object">Paythor\SanalPosPro\Gateway\Http\TransferFactory</argument>
+            <argument name="client"          xsi:type="object">Paythor\SanalPosPro\Gateway\Http\Client\PaythorClient</argument>
+            <argument name="handler"         xsi:type="object">Paythor\SanalPosPro\Gateway\Response\CreatePaymentHandler</argument>
+            <argument name="validator"       xsi:type="object">Paythor\SanalPosPro\Gateway\Validator\ResponseValidator</argument>
+            <argument name="logger"          xsi:type="object">PaythorSanalPosProLogger</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Command Pool — grow this list as each PaythorAdapter method is migrated -->
+    <virtualType name="PaythorSanalPosProCommandPool" type="Magento\Payment\Gateway\Command\CommandPool">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="create_payment" xsi:type="string">PaythorSanalPosProCreatePaymentCommand</item>
+                <item name="authorize"      xsi:type="string">PaythorSanalPosProAuthorizeCommand</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- ============================================================ -->
+    <!-- Payment Facade (Adapter)                                      -->
+    <!-- ============================================================ -->
+
+    <virtualType name="PaythorSanalPosProConfigValueHandler" type="Magento\Payment\Gateway\Config\ConfigValueHandler">
+        <arguments>
+            <argument name="configInterface" xsi:type="object">PaythorSanalPosProGatewayConfig</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="PaythorSanalPosProValueHandlerPool" type="Magento\Payment\Gateway\Config\ValueHandlerPool">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="default" xsi:type="string">PaythorSanalPosProConfigValueHandler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="PaythorSanalPosProValidatorPool" type="Magento\Payment\Gateway\Validator\ValidatorPool">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="global" xsi:type="string">Paythor\SanalPosPro\Gateway\Validator\ResponseValidator</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="PaythorSanalPosFacade" type="Magento\Payment\Model\Method\Adapter">
+        <arguments>
+            <argument name="code"             xsi:type="string">paythor_sanalpospro</argument>
+            <argument name="formBlockType"    xsi:type="string">Magento\Payment\Block\Form</argument>
+            <argument name="infoBlockType"    xsi:type="string">Magento\Payment\Block\ConfigurableInfo</argument>
+            <argument name="valueHandlerPool" xsi:type="object">PaythorSanalPosProValueHandlerPool</argument>
+            <argument name="validatorPool"    xsi:type="object">PaythorSanalPosProValidatorPool</argument>
+            <argument name="commandPool"      xsi:type="object">PaythorSanalPosProCommandPool</argument>
+        </arguments>
+    </virtualType>
 
 </config>
